@@ -1,0 +1,1038 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name="robots" content="noindex, nofollow, noarchive"><title>Evan Gombocz · Product Designer</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Evan Gombocz · Product Designer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23f8f8f6%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232d4fd6%27/%3E%3C/svg%3E">
+<meta name="description" content="Evan Gombocz, product designer in Toronto. Research-led UX and product design, prototyped and developed with AI.">
+<meta property="og:title" content="Evan Gombocz · Product Designer">
+<meta property="og:description" content="Research-led UX and product design, prototyped and developed with AI. Case studies: TD Together and Apple Music Play Along.">
+<script>document.documentElement.lang="en"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,100,0&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: wireframe grid (260px sidebar + main). The hero sits on a quiet page; a slow, layered street scene drifts in the band under it, fading into the page at both edges. */
+:root{
+  --hero-top:clamp(96px,calc(100vh - 660px),208px); --bg:#f8f8f6; --fg:#18191b; --muted:#6c6f74; --line:#e3e3df; --card:#e6e6e2; --accent:#2d4fd6;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  /* scene: ink (line drawing) */
+}
+*{box-sizing:border-box}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px;color:var(--fg);font-family:var(--font-body);font-size:14px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.page{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100%;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.side{z-index:2;padding-block:22px;display:flex;flex-direction:column;gap:40px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;align-self:start}
+.name{font-size:14px;font-weight:500;text-decoration:none;color:#45484d;display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap}
+.name .ttl{font-size:13px;font-weight:400;color:#6f7277}
+.nav{display:flex;flex-direction:column;gap:13px;margin-top:calc(var(--hero-top) - 82px);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+.nav a{text-decoration:none;color:#6f7277;transition:color .2s}.nav a:hover,.nav .grp:hover>a{color:var(--fg)}
+.nav a[aria-current]{color:var(--accent)}
+.grp>a{display:inline-flex;align-items:center;gap:8px}
+.grp .chev{width:10px;height:10px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.grp .drop{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.grp .drop>div{overflow:hidden}
+.grp:hover .drop,.grp:focus-within .drop{grid-template-rows:1fr;opacity:1}
+.grp:hover .chev,.grp:focus-within .chev{transform:rotate(90deg)}
+@media (hover:none){.grp .drop{grid-template-rows:1fr;opacity:1}.grp .chev{transform:rotate(90deg)}}
+.sub{display:flex;flex-direction:column;gap:10px;margin-top:12px;font-size:13px;padding-left:16px;border-left:1px solid var(--line);margin-left:2px;text-transform:none;letter-spacing:0;color:var(--muted)}
+
+.main{position:relative;padding:18px 32px 22px 0;min-width:0;max-width:1320px}
+.top{display:flex;justify-content:flex-end}
+.logo{width:32px;height:32px;border:1.3px solid var(--fg);border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.02em}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:var(--hero-top)}
+.hero h1{color:#2b2d31;font-family:"Fraunces",Georgia,serif;font-size:clamp(32px,3.7vw,50px);font-weight:400;line-height:1.12;letter-spacing:-.018em;margin:0;max-width:34ch;text-wrap:balance}
+.subs .role{font-weight:500}.subs .skills{color:var(--muted)}
+.hero .meta{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:64px;row-gap:24px;margin-top:40px}
+.hero .subs{display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.55}
+.hero .tk{margin-top:0;margin-right:48px}
+.hero .meta>.subs:first-child .skills{max-width:58ch}
+.tert{font-size:13.5px;color:var(--muted);max-width:22ch;padding-top:4px}
+.tert b{color:var(--fg);font-weight:500;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+
+.hero>*{position:relative;z-index:1}
+/* blue cursor (PNG, so Safari shows it too) */html,body,*{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACrElEQVR4AbSUXUhTYRjHn+ecOae51MaiRpgL7YMoCLJutW7CMCkKAm+igrpI8E7CFKWLFVoEdpOENIjIilIW5E0WVGRUFzOIvLE0U1eoLJuruXPe/m9+0M7GdlZzPP+9H8/H7zznvOcotMy/GIAQwgHZM8mMAaDwtahG7wHZinlGzAiwWVRap2niNSBVmSAYAeL52x/kexq0CUE9gNT/L8QIoKhO1NQ+zq2dAdZ18ui6uAuQ9V9BRgDzQqWbvik63TLC4V/6QUBfArJ6wZXWYATEJPf7Q3SkbkgNfJvbHtXEO0B2xASYWCQFyPzPE3N0uG7I4h8MO3DL+gGplvtmlRIgC4XCOp04N6x29U5nYf0AkGaMpswUQFbC1ZOnY4Ib28cYx7gJD1+eslzpSybTgMUiPY+DdKxhmENhbT8e/ht041r0JRrTBsgi/g9hPJeP6lggUqrpNABImdxPpDgAWk8UR5vc2TTQvWVJvR0lVLTWalEVciDhBSCbMcZZHICW3gSiArtK52tdVFKUTaM4TT8jQkMFP9RiUCPWI1CcxQPwjZBR611WunPZrVXvzafaGifJk3Tr4ZSK92ED/G3M3PyXLmI+i/04MwIEK0zbNuZQ1yW3tsaZpcqM8l12kkBv96RsMA97ZyBTphijysvyyOsp1rOt3AffCmilLsTs8UMOmv6uke9JkNFFPe55DnwpzQhgmYFP9nVV5X2ybWhGVfjqgYp8chZaqPP+JFlULkDcSSilGQH3kHEWRU9B+K5iNW9XmClaU7WKPn2JUN+rGUIXDejizy2cD0n8HwNg5hvQBWMo9sYVhb1HKwvF7Ta3tme3ndDVKOLSAyAhmbXm2hS9tNj2DEGVAO4EOIJ5UovpIFkkig3C77JmcQUzP8LclJkGyGoo/FWO6eg3AAAA//8h9nVvAAAABklEQVQDALrO/DG2S9BRAAAAAElFTkSuQmCC") 4 2,auto!important;cursor:-webkit-image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACrElEQVR4AbSUXUhTYRjHn+ecOae51MaiRpgL7YMoCLJutW7CMCkKAm+igrpI8E7CFKWLFVoEdpOENIjIilIW5E0WVGRUFzOIvLE0U1eoLJuruXPe/m9+0M7GdlZzPP+9H8/H7zznvOcotMy/GIAQwgHZM8mMAaDwtahG7wHZinlGzAiwWVRap2niNSBVmSAYAeL52x/kexq0CUE9gNT/L8QIoKhO1NQ+zq2dAdZ18ui6uAuQ9V9BRgDzQqWbvik63TLC4V/6QUBfArJ6wZXWYATEJPf7Q3SkbkgNfJvbHtXEO0B2xASYWCQFyPzPE3N0uG7I4h8MO3DL+gGplvtmlRIgC4XCOp04N6x29U5nYf0AkGaMpswUQFbC1ZOnY4Ib28cYx7gJD1+eslzpSybTgMUiPY+DdKxhmENhbT8e/ht041r0JRrTBsgi/g9hPJeP6lggUqrpNABImdxPpDgAWk8UR5vc2TTQvWVJvR0lVLTWalEVciDhBSCbMcZZHICW3gSiArtK52tdVFKUTaM4TT8jQkMFP9RiUCPWI1CcxQPwjZBR611WunPZrVXvzafaGifJk3Tr4ZSK92ED/G3M3PyXLmI+i/04MwIEK0zbNuZQ1yW3tsaZpcqM8l12kkBv96RsMA97ZyBTphijysvyyOsp1rOt3AffCmilLsTs8UMOmv6uke9JkNFFPe55DnwpzQhgmYFP9nVV5X2ybWhGVfjqgYp8chZaqPP+JFlULkDcSSilGQH3kHEWRU9B+K5iNW9XmClaU7WKPn2JUN+rGUIXDejizy2cD0n8HwNg5hvQBWMo9sYVhb1HKwvF7Ta3tme3ndDVKOLSAyAhmbXm2hS9tNj2DEGVAO4EOIJ5UovpIFkkig3C77JmcQUzP8LclJkGyGoo/FWO6eg3AAAA//8h9nVvAAAABklEQVQDALrO/DG2S9BRAAAAAElFTkSuQmCC") 1x,url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFUElEQVR4AexZb0xVZRh/jkagpvyrdAoYM/snW32wpqZOP2jmv2Yk0trcmGzk6kOZs3ShNlk4ylG5Jc3AWTZs5oQKmx9yo3SljKYOXMWHG4iAFMgfAZMLt9/vcM97L3J5u5d77gU3757f+zzve97znt/vvud9n3PuHSd3+OeugNGeQO0MuFyuVcDc0Sapu/6wAkD8eZz4PVCB+F34MWnDCgDbJMCyPRBRAkywGsaK1wm4neMLaDgPEQnwY8Z0Avp8sExB2wWIWAQ/JkwnQB3b/9XfUlVz0yIcj+AniMiAH3VTJHVMWtucsnG7Q8rK2727FUHEAeAe78ZwxzoBhkXGQOR0imzPb5D8w83S328dkVcRlUNEHPyomE6AT0KHTrTI6zl10t2jVCxAR66LOfBht4AFkOGZ37okfatDrjbfYpVIRMEdai18WG1EAsjwr6u3JO1Nh1z4vZtVYiIK5ord8GGzEQsgw86ufsnYUSslP7axSmC1yC6sCQoJS9ILSgAZ92Ep7NzfKLkHm4Qx24CwJb2gBYCsacVl1yUzu1ZudKv8ZyW9+WaHEBW2CSC/yupu2bDFIXWNanEz6XGb3czjoYCtAkjwSlOvKeLXi12sEhEoPsW6YOIbj9hWs10A2XUhR2TtrpMj37WyaoGPHnwEsTXphUQAGbtcInmF1yT7kwZx9qHCRhHbk14AAgYYBFqWnm43t9q2DjyLDJycCHcet5QtSS/kAkBWLv7RI+uR9Bz1/7JKWEnvPVaCQVgEkOC1Fqf5+PFz5Q1WCSa9nZiJoJJe2ASQcc9Nl7y254oUHm9h1UJQSS+sAizGH3/ZLG/l1Utvr1rcVtJbbPXx1+sEqJTar67j37CzEiOlrOBhuVTy+LDYty1BIiJ4F6kxraS3VLX4EegEqNFV4MeA7LJmabQkTmP+Yi1gLAvkDJ0A9b2rwMfIq5dES/bmaRIX7Umyp8913t7zLBrK/UAJ+hwB/DadAMMaRQVWg9u/nTlV3n9juqx/LlayNjzgbhW5hG2z8rJ6T2D7AcMwlviBdehzmSf4C50A7Rh5W2fIK6s9TwUvr4yV6MmeWSj85h/v89/xrtgZ6wSoY4bhueTEqHFSlJMkKxZO8TS6I29BfO2sqVU/xaRgv1/j7marUyR9jIpXlYFWPtcwio8ZL4dzH5K5KZNYJTpQ8JcJOJF0zELkvR61B48N2u93mJ1sLnQC1DHOQAJ2laMfJsujyZEWhSYETxuG8Rl8KSAxuIVSl8cyNHHqbIc0NPeaMYp5mIWA93mcpzVF0kcvlQfmzJ4gxR8ky9T71dZYjf4k/yc8LZcFsXFtHJ0JztznxwethW3mARsLnQC1IlOXxXgv0F9w/QX45uvhTUN8DgG3Spn+YISsXOxZH3zhb21XT6L8v8HW3490AsBpiP2AFm6HvPcRDrI8q7YplUl1oMZf9L4oHfRiY+t/DYEIKAKlVfi21Qsv6srQ/i0q5i01e2aUzH9KLXQpPtnq/UteGtZCEvraYjoBVV5XyAbBTYAuKbP7XhZExjrPLPAptPjkdTYTvKZtOxIH46BDALK8p1fgwELEOfD/a+h3CJ0aAJn35CR5LDmKoYmKKvWSz3oWZmEyg2AxrAAODEKnAAph1V/kWx0zX4o3F/TRfclSsGvIXXOf1S8YrxUwwoGZF8w/EpY/O0X2bpkhT8zyzATGrANexBfTCB+02S4AxDpFpMAHswq0peP4TOAEYlvMdgFuVh/BWw9CxxAvAulngK8R22ohEQCifMzgH+SPIE4DztjK2muwkAjg+CBdDdQwDiVCJiCUpL3HvuMF/AcAAP//gOfJTgAAAAZJREFUAwA2eKlwFgCDZwAAAABJRU5ErkJggg==") 2x) 4 2,auto!important;cursor:image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACrElEQVR4AbSUXUhTYRjHn+ecOae51MaiRpgL7YMoCLJutW7CMCkKAm+igrpI8E7CFKWLFVoEdpOENIjIilIW5E0WVGRUFzOIvLE0U1eoLJuruXPe/m9+0M7GdlZzPP+9H8/H7zznvOcotMy/GIAQwgHZM8mMAaDwtahG7wHZinlGzAiwWVRap2niNSBVmSAYAeL52x/kexq0CUE9gNT/L8QIoKhO1NQ+zq2dAdZ18ui6uAuQ9V9BRgDzQqWbvik63TLC4V/6QUBfArJ6wZXWYATEJPf7Q3SkbkgNfJvbHtXEO0B2xASYWCQFyPzPE3N0uG7I4h8MO3DL+gGplvtmlRIgC4XCOp04N6x29U5nYf0AkGaMpswUQFbC1ZOnY4Ib28cYx7gJD1+eslzpSybTgMUiPY+DdKxhmENhbT8e/ht041r0JRrTBsgi/g9hPJeP6lggUqrpNABImdxPpDgAWk8UR5vc2TTQvWVJvR0lVLTWalEVciDhBSCbMcZZHICW3gSiArtK52tdVFKUTaM4TT8jQkMFP9RiUCPWI1CcxQPwjZBR611WunPZrVXvzafaGifJk3Tr4ZSK92ED/G3M3PyXLmI+i/04MwIEK0zbNuZQ1yW3tsaZpcqM8l12kkBv96RsMA97ZyBTphijysvyyOsp1rOt3AffCmilLsTs8UMOmv6uke9JkNFFPe55DnwpzQhgmYFP9nVV5X2ybWhGVfjqgYp8chZaqPP+JFlULkDcSSilGQH3kHEWRU9B+K5iNW9XmClaU7WKPn2JUN+rGUIXDejizy2cD0n8HwNg5hvQBWMo9sYVhb1HKwvF7Ta3tme3ndDVKOLSAyAhmbXm2hS9tNj2DEGVAO4EOIJ5UovpIFkkig3C77JmcQUzP8LclJkGyGoo/FWO6eg3AAAA//8h9nVvAAAABklEQVQDALrO/DG2S9BRAAAAAElFTkSuQmCC") 1x,url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFUElEQVR4AexZb0xVZRh/jkagpvyrdAoYM/snW32wpqZOP2jmv2Yk0trcmGzk6kOZs3ShNlk4ylG5Jc3AWTZs5oQKmx9yo3SljKYOXMWHG4iAFMgfAZMLt9/vcM97L3J5u5d77gU3757f+zzve97znt/vvud9n3PuHSd3+OeugNGeQO0MuFyuVcDc0Sapu/6wAkD8eZz4PVCB+F34MWnDCgDbJMCyPRBRAkywGsaK1wm4neMLaDgPEQnwY8Z0Avp8sExB2wWIWAQ/JkwnQB3b/9XfUlVz0yIcj+AniMiAH3VTJHVMWtucsnG7Q8rK2727FUHEAeAe78ZwxzoBhkXGQOR0imzPb5D8w83S328dkVcRlUNEHPyomE6AT0KHTrTI6zl10t2jVCxAR66LOfBht4AFkOGZ37okfatDrjbfYpVIRMEdai18WG1EAsjwr6u3JO1Nh1z4vZtVYiIK5ord8GGzEQsgw86ufsnYUSslP7axSmC1yC6sCQoJS9ILSgAZ92Ep7NzfKLkHm4Qx24CwJb2gBYCsacVl1yUzu1ZudKv8ZyW9+WaHEBW2CSC/yupu2bDFIXWNanEz6XGb3czjoYCtAkjwSlOvKeLXi12sEhEoPsW6YOIbj9hWs10A2XUhR2TtrpMj37WyaoGPHnwEsTXphUQAGbtcInmF1yT7kwZx9qHCRhHbk14AAgYYBFqWnm43t9q2DjyLDJycCHcet5QtSS/kAkBWLv7RI+uR9Bz1/7JKWEnvPVaCQVgEkOC1Fqf5+PFz5Q1WCSa9nZiJoJJe2ASQcc9Nl7y254oUHm9h1UJQSS+sAizGH3/ZLG/l1Utvr1rcVtJbbPXx1+sEqJTar67j37CzEiOlrOBhuVTy+LDYty1BIiJ4F6kxraS3VLX4EegEqNFV4MeA7LJmabQkTmP+Yi1gLAvkDJ0A9b2rwMfIq5dES/bmaRIX7Umyp8913t7zLBrK/UAJ+hwB/DadAMMaRQVWg9u/nTlV3n9juqx/LlayNjzgbhW5hG2z8rJ6T2D7AcMwlviBdehzmSf4C50A7Rh5W2fIK6s9TwUvr4yV6MmeWSj85h/v89/xrtgZ6wSoY4bhueTEqHFSlJMkKxZO8TS6I29BfO2sqVU/xaRgv1/j7marUyR9jIpXlYFWPtcwio8ZL4dzH5K5KZNYJTpQ8JcJOJF0zELkvR61B48N2u93mJ1sLnQC1DHOQAJ2laMfJsujyZEWhSYETxuG8Rl8KSAxuIVSl8cyNHHqbIc0NPeaMYp5mIWA93mcpzVF0kcvlQfmzJ4gxR8ky9T71dZYjf4k/yc8LZcFsXFtHJ0JztznxwethW3mARsLnQC1IlOXxXgv0F9w/QX45uvhTUN8DgG3Spn+YISsXOxZH3zhb21XT6L8v8HW3490AsBpiP2AFm6HvPcRDrI8q7YplUl1oMZf9L4oHfRiY+t/DYEIKAKlVfi21Qsv6srQ/i0q5i01e2aUzH9KLXQpPtnq/UteGtZCEvraYjoBVV5XyAbBTYAuKbP7XhZExjrPLPAptPjkdTYTvKZtOxIH46BDALK8p1fgwELEOfD/a+h3CJ0aAJn35CR5LDmKoYmKKvWSz3oWZmEyg2AxrAAODEKnAAph1V/kWx0zX4o3F/TRfclSsGvIXXOf1S8YrxUwwoGZF8w/EpY/O0X2bpkhT8zyzATGrANexBfTCB+02S4AxDpFpMAHswq0peP4TOAEYlvMdgFuVh/BWw9CxxAvAulngK8R22ohEQCifMzgH+SPIE4DztjK2muwkAjg+CBdDdQwDiVCJiCUpL3HvuMF/AcAAP//gOfJTgAAAAZJREFUAwA2eKlwFgCDZwAAAABJRU5ErkJggg==") 2x) 4 2,auto!important}a,button,[role=button],summary,label,.grp,a *,button *,[role=button] *{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC20lEQVR4AcRTX0hTURj/zr3Ou01FRRTLrKwFQpH0YH+eFImCCDMqSoKCehCJlYkgFVRP4UOKlZokUQQhJQW9RFHhQ0igFEEGYblJYWFqOp2b2713p9/Z2tjmppsUXb7fPed+3+/7/e4591yJ/vH1fw045ynA0T/IXs5i464AokzT6cXsnO+2gM/H+/+qAcRKUmQqP1xvU6ob7IokMQtMi5FPKuKuACpZAE06NJqY0sRUIF/cksFiBsnoxOUmZMCJBwUKsU1WoAJIqDchUlAd472vP7zXfT56iXnXz19a+9ik+gpmVXiOGUkZTM3o3r21w9TVM8GgdsLl1mvefnSJ1TyGSS5yCyIpg1mn7hdwun3+saN7XG5sHiVN8+9hLUwy/YWw2wIDkIxANTj7AH+45znduD9OzXfHUkXizXsnQZz63jnFI9lHPXx6Vj+v+/ggev0cfwG3CAMUFa/KP4B8R9X4KdRDgW2h3v6A4NCIhzofTNDMXGAlB+vs8n7rsCJLbBUatgChiDBAtkKWaf2uk5+VA6dtBts3D/d4QycI5fjhmg+YgWECQhFtYMdbsO0laTTy3UtVVhvDiQmRlzOJMGCMfdJ1artytkDPyZKT0mPEYvIjDAQDW9SgGKQvTfUFgSMjkgnAbApJOcLpoWwwiVV4DAaqLN2Uph+vygmmlxw3rFGIB375wXDyAgNRhMmQJNGZumN5enGRUaSWxM4dGaSqfAi9ajg5poEggNgpMXrafrHQszLPIFJxUV6aTod2Z1NqKmuMJsU1EETG6EiGWe592FKkbdtsJjmKLYwv1ORT67lCrqpkZYw9EX3hiGoJLxExxlxGhe0xG+WWm5dWzw/0FOuPrq1zdF9d63jeZXE/u2WhyorMaWxnGd6+jWJcixoIPky4wcAaU2SWDpThYzZttJhaV+QaGlDfalKkPHBeYx4zljQIdkFEB/qAJuAy0AEMABEfNcgPjr8BAAD//yJnuUgAAAAGSURBVAMAqFwJQPwFd4kAAAAASUVORK5CYII=") 9 3,pointer!important;cursor:-webkit-image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC20lEQVR4AcRTX0hTURj/zr3Ou01FRRTLrKwFQpH0YH+eFImCCDMqSoKCehCJlYkgFVRP4UOKlZokUQQhJQW9RFHhQ0igFEEGYblJYWFqOp2b2713p9/Z2tjmppsUXb7fPed+3+/7/e4591yJ/vH1fw045ynA0T/IXs5i464AokzT6cXsnO+2gM/H+/+qAcRKUmQqP1xvU6ob7IokMQtMi5FPKuKuACpZAE06NJqY0sRUIF/cksFiBsnoxOUmZMCJBwUKsU1WoAJIqDchUlAd472vP7zXfT56iXnXz19a+9ik+gpmVXiOGUkZTM3o3r21w9TVM8GgdsLl1mvefnSJ1TyGSS5yCyIpg1mn7hdwun3+saN7XG5sHiVN8+9hLUwy/YWw2wIDkIxANTj7AH+45znduD9OzXfHUkXizXsnQZz63jnFI9lHPXx6Vj+v+/ggev0cfwG3CAMUFa/KP4B8R9X4KdRDgW2h3v6A4NCIhzofTNDMXGAlB+vs8n7rsCJLbBUatgChiDBAtkKWaf2uk5+VA6dtBts3D/d4QycI5fjhmg+YgWECQhFtYMdbsO0laTTy3UtVVhvDiQmRlzOJMGCMfdJ1artytkDPyZKT0mPEYvIjDAQDW9SgGKQvTfUFgSMjkgnAbApJOcLpoWwwiVV4DAaqLN2Uph+vygmmlxw3rFGIB375wXDyAgNRhMmQJNGZumN5enGRUaSWxM4dGaSqfAi9ajg5poEggNgpMXrafrHQszLPIFJxUV6aTod2Z1NqKmuMJsU1EETG6EiGWe592FKkbdtsJjmKLYwv1ORT67lCrqpkZYw9EX3hiGoJLxExxlxGhe0xG+WWm5dWzw/0FOuPrq1zdF9d63jeZXE/u2WhyorMaWxnGd6+jWJcixoIPky4wcAaU2SWDpThYzZttJhaV+QaGlDfalKkPHBeYx4zljQIdkFEB/qAJuAy0AEMABEfNcgPjr8BAAD//yJnuUgAAAAGSURBVAMAqFwJQPwFd4kAAAAASUVORK5CYII=") 1x,url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFiUlEQVR4AexZDUyVVRh+LxcZ/0oIJmlANDBMEqJWDodl689K+xPbWKatFFctJPsRbbVCacO1sSQtYkk0bPkTFrXcbP7kiLWs3MywAIECCeUvfuQC9/a8h/t997vXy3fvd+/9aGyw9znve95zznve55x7vu98w48m+d8Ugf97A6d2YFLvgMViSQZOAN1WHIeeN5GkPP4JIdFUJFoDZADTrVgMXYu2m6AnRDwmgOw+AcIB6uwZFWAbYF859ISIRwSwwvchu/kAlR24REtWnxMor+pkFyMFfZayoTc8IoCk+OcDRbT/cJfQXOz71majng7oLp4SCJAyGxyySCb1D5plG0YQoLt4SkD3xNydYIqAuyulV7+pHcDjUl5c23EWrllo2w3UAwPAGSBHtPiw0HMH1iPPZ4HrAH4iJUOXgEQRNEHfD3wEfA3sBFLYrxV6EhC5NLWa6LNvupRv6jwkW4nGamAtwC/FDdC/wr8SWpN4TcBgMMgT2qwxV2/fKC1/rp4Kdl+gJ19tHHOOlavG1BUl78isK7wqDq8JYNXk8A5ngH75fZDM1ndbc9uwchfEmNfebRVXkNJ9F0UdRSjAuwLlnnhNQDmNkgz7R0ftKQ2P2Oq1pweo+liPIFVc0UF9A1amRAtJw58GAq6jWmz5ic4Dl+WkRF3ZfrF7RPikQnENWYqFOAo8JLWpaU0EEDQViBgvIF+rf/ptQDT39pnp4y8uCVsqjvzQK8xT6FO2X/7ZCN+QSSYbCUcmUIW5HoNWFbcIINAK4B9EOgXwnXkjtFNZs7mJUlacpYzsOqprHLLr805pu2h7Cn3+aLJvqzjUSc1tJjpdN6gcswvzjrtg3NElAQTgR9xBdI4CJAmTDF/pvXjUPpBTT9mvnKcXClqksLwbd0gVZ1qVAJJPw6CdAA2ZLFT1XQ/Vt9ivHLf5Gmf+vKwMKT6clA6lrUoAHR8HhGTlNdDW4lZalddot82mYYeTK3p7VzhENKpFc0Ugngd3dI1QQ4uJTbETuYV/0cmf++m9Tzvo336z8PuywM67Hc4VgW6OFBXhT7Ex8kcYMaGcN5vpg8/tnyTc1xcwGBzf6eNHdUVgjzR024sxZHTVW+rspXY/fSLVlAwGQw1y2QvQgsQgej47mk3d4XAGVOdTJWAd+Qz0eYDWPhJJt6YEs6krDBqiuySAXehDPPmaW7RpDs3EmYBPN/H3t6MwqjaRSwI8GCR+hH4JoBlhRiradA2buiFhboAydoey4mi7RYAHgcQO6CMApSUH07qsmWzqgsS4QGXcC8qKo+02AevALGgRMAcEUm/gL0V4fCxJ8XYEatXCayKAXeDrJd8QzX5+Btrx8hwKC9EUQi0X0RY5w0iZ6fxdI6pnMWebsMYpNM+OgCcR6y1AHObCjb49D/nrZlNwkJzWhzyPGuSeap0c20DiDfhOALT45lBa8zBfGrnmHTIQ667b5YtuO6LtAlTFIwLWiE9A9wCUuzqa7rxNnphdmhETPY22rr9aOe5pLJTdx4GyUbI9JoDgfyPIMkAI/5SWZfI/akRVU7Hy3gg6WJxAs6OmSeO2IX61VFHTHhPgoJiEz8OjbAcGGGh7bgwV4WAvuSWUQmy/Y252iqumG6nk9WtpC1Y+KFB+eZUibr7TAU6cXhHgeJjsAPQ9gHjh3L0ojIrz51JNZRIdK0+kyqJ4Kns7VkZ5YRx9WZJA31ck0dE9iZSRFoKhsmxAPL66yA5XhtcEeAJMehh6AfAVIEtEuJHmXx9I6TcGy1g4L0hczcND7aY+hEGxiPM+tCaxi6JppENnTN4OPAh3ArAd4JtsE7Szg8iXw+No2wIkYdxyoBm2ZvEZAWlmJNIAbAYWAXFAMOAo8XBkAgXAOWmsJ9rnBDxJwpsxk57AfwAAAP//s6im3QAAAAZJREFUAwCjQaxwylO4qwAAAABJRU5ErkJggg==") 2x) 9 3,pointer!important;cursor:image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC20lEQVR4AcRTX0hTURj/zr3Ou01FRRTLrKwFQpH0YH+eFImCCDMqSoKCehCJlYkgFVRP4UOKlZokUQQhJQW9RFHhQ0igFEEGYblJYWFqOp2b2713p9/Z2tjmppsUXb7fPed+3+/7/e4591yJ/vH1fw045ynA0T/IXs5i464AokzT6cXsnO+2gM/H+/+qAcRKUmQqP1xvU6ob7IokMQtMi5FPKuKuACpZAE06NJqY0sRUIF/cksFiBsnoxOUmZMCJBwUKsU1WoAJIqDchUlAd472vP7zXfT56iXnXz19a+9ik+gpmVXiOGUkZTM3o3r21w9TVM8GgdsLl1mvefnSJ1TyGSS5yCyIpg1mn7hdwun3+saN7XG5sHiVN8+9hLUwy/YWw2wIDkIxANTj7AH+45znduD9OzXfHUkXizXsnQZz63jnFI9lHPXx6Vj+v+/ggev0cfwG3CAMUFa/KP4B8R9X4KdRDgW2h3v6A4NCIhzofTNDMXGAlB+vs8n7rsCJLbBUatgChiDBAtkKWaf2uk5+VA6dtBts3D/d4QycI5fjhmg+YgWECQhFtYMdbsO0laTTy3UtVVhvDiQmRlzOJMGCMfdJ1artytkDPyZKT0mPEYvIjDAQDW9SgGKQvTfUFgSMjkgnAbApJOcLpoWwwiVV4DAaqLN2Uph+vygmmlxw3rFGIB375wXDyAgNRhMmQJNGZumN5enGRUaSWxM4dGaSqfAi9ajg5poEggNgpMXrafrHQszLPIFJxUV6aTod2Z1NqKmuMJsU1EETG6EiGWe592FKkbdtsJjmKLYwv1ORT67lCrqpkZYw9EX3hiGoJLxExxlxGhe0xG+WWm5dWzw/0FOuPrq1zdF9d63jeZXE/u2WhyorMaWxnGd6+jWJcixoIPky4wcAaU2SWDpThYzZttJhaV+QaGlDfalKkPHBeYx4zljQIdkFEB/qAJuAy0AEMABEfNcgPjr8BAAD//yJnuUgAAAAGSURBVAMAqFwJQPwFd4kAAAAASUVORK5CYII=") 1x,url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFiUlEQVR4AexZDUyVVRh+LxcZ/0oIJmlANDBMEqJWDodl689K+xPbWKatFFctJPsRbbVCacO1sSQtYkk0bPkTFrXcbP7kiLWs3MywAIECCeUvfuQC9/a8h/t997vXy3fvd+/9aGyw9znve95zznve55x7vu98w48m+d8Ugf97A6d2YFLvgMViSQZOAN1WHIeeN5GkPP4JIdFUJFoDZADTrVgMXYu2m6AnRDwmgOw+AcIB6uwZFWAbYF859ISIRwSwwvchu/kAlR24REtWnxMor+pkFyMFfZayoTc8IoCk+OcDRbT/cJfQXOz71majng7oLp4SCJAyGxyySCb1D5plG0YQoLt4SkD3xNydYIqAuyulV7+pHcDjUl5c23EWrllo2w3UAwPAGSBHtPiw0HMH1iPPZ4HrAH4iJUOXgEQRNEHfD3wEfA3sBFLYrxV6EhC5NLWa6LNvupRv6jwkW4nGamAtwC/FDdC/wr8SWpN4TcBgMMgT2qwxV2/fKC1/rp4Kdl+gJ19tHHOOlavG1BUl78isK7wqDq8JYNXk8A5ngH75fZDM1ndbc9uwchfEmNfebRVXkNJ9F0UdRSjAuwLlnnhNQDmNkgz7R0ftKQ2P2Oq1pweo+liPIFVc0UF9A1amRAtJw58GAq6jWmz5ic4Dl+WkRF3ZfrF7RPikQnENWYqFOAo8JLWpaU0EEDQViBgvIF+rf/ptQDT39pnp4y8uCVsqjvzQK8xT6FO2X/7ZCN+QSSYbCUcmUIW5HoNWFbcIINAK4B9EOgXwnXkjtFNZs7mJUlacpYzsOqprHLLr805pu2h7Cn3+aLJvqzjUSc1tJjpdN6gcswvzjrtg3NElAQTgR9xBdI4CJAmTDF/pvXjUPpBTT9mvnKcXClqksLwbd0gVZ1qVAJJPw6CdAA2ZLFT1XQ/Vt9ivHLf5Gmf+vKwMKT6clA6lrUoAHR8HhGTlNdDW4lZalddot82mYYeTK3p7VzhENKpFc0Ugngd3dI1QQ4uJTbETuYV/0cmf++m9Tzvo336z8PuywM67Hc4VgW6OFBXhT7Ex8kcYMaGcN5vpg8/tnyTc1xcwGBzf6eNHdUVgjzR024sxZHTVW+rspXY/fSLVlAwGQw1y2QvQgsQgej47mk3d4XAGVOdTJWAd+Qz0eYDWPhJJt6YEs6krDBqiuySAXehDPPmaW7RpDs3EmYBPN/H3t6MwqjaRSwI8GCR+hH4JoBlhRiradA2buiFhboAydoey4mi7RYAHgcQO6CMApSUH07qsmWzqgsS4QGXcC8qKo+02AevALGgRMAcEUm/gL0V4fCxJ8XYEatXCayKAXeDrJd8QzX5+Btrx8hwKC9EUQi0X0RY5w0iZ6fxdI6pnMWebsMYpNM+OgCcR6y1AHObCjb49D/nrZlNwkJzWhzyPGuSeap0c20DiDfhOALT45lBa8zBfGrnmHTIQ667b5YtuO6LtAlTFIwLWiE9A9wCUuzqa7rxNnphdmhETPY22rr9aOe5pLJTdx4GyUbI9JoDgfyPIMkAI/5SWZfI/akRVU7Hy3gg6WJxAs6OmSeO2IX61VFHTHhPgoJiEz8OjbAcGGGh7bgwV4WAvuSWUQmy/Y252iqumG6nk9WtpC1Y+KFB+eZUibr7TAU6cXhHgeJjsAPQ9gHjh3L0ojIrz51JNZRIdK0+kyqJ4Kns7VkZ5YRx9WZJA31ck0dE9iZSRFoKhsmxAPL66yA5XhtcEeAJMehh6AfAVIEtEuJHmXx9I6TcGy1g4L0hczcND7aY+hEGxiPM+tCaxi6JppENnTN4OPAh3ArAd4JtsE7Szg8iXw+No2wIkYdxyoBm2ZvEZAWlmJNIAbAYWAXFAMOAo8XBkAgXAOWmsJ9rnBDxJwpsxk57AfwAAAP//s6im3QAAAAZJREFUAwCjQaxwylO4qwAAAABJRU5ErkJggg==") 2x) 9 3,pointer!important}
+.ctip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font-size:12px;font-weight:500;color:#2d4fd6;white-space:nowrap;opacity:0;transition:opacity .15s}.ctip.on{opacity:1}
+.hero .meta .role{color:var(--muted)}.hero .meta .skills{color:var(--fg)}
+@media (min-width:821px){.main .band{margin-left:0;margin-right:-56px;-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.7) 96%,rgba(0,0,0,.15) 100%);mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.7) 96%,rgba(0,0,0,.15) 100%)}}
+html,body{overflow-x:clip}
+/* about view (#about) */
+.abt{display:none;margin-top:var(--hero-top)}
+body.a .main>*:not(.abt):not(.sfoot){display:none}body.a .abt{display:block}
+.abt h1{font-family:"Fraunces",Georgia,serif;font-weight:400;color:#2b2d31;font-size:clamp(32px,3.7vw,50px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:22ch;text-wrap:balance}
+.abt-grid{display:grid;grid-template-columns:minmax(0,60ch) minmax(220px,300px);justify-content:space-between;column-gap:64px;row-gap:40px;margin-top:48px}
+.abt-copy p{font-size:16px;line-height:1.7;color:#3a3c40;margin:0 0 20px;text-wrap:pretty}
+.abt-copy p:last-child{margin-bottom:0}
+.abt-facts{margin:0;padding-top:4px;display:flex;flex-direction:column;gap:24px;font-size:14.5px;line-height:1.55}
+.abt-facts dt{color:var(--muted);font-size:13px;margin-bottom:4px}
+.abt-facts dd{margin:0;color:var(--fg)}
+.abt-facts .sm{color:var(--muted)}
+.abt-facts a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s}
+.abt-facts a:hover{text-decoration-color:var(--accent)}
+@media (max-width:980px){.abt-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.abt{margin-top:32px}}
+/* footer contacts */
+.sfoot{display:flex;justify-content:flex-end;gap:28px;margin-top:120px;padding-top:24px;font-size:13.5px}
+.sfoot a{color:var(--muted);text-decoration:none;transition:color .2s}
+.sfoot a:hover{color:var(--fg)}
+.sfoot a.copied{color:var(--accent)}
+@media (max-width:820px){.sfoot{justify-content:flex-start;margin-top:72px}}
+/* resume view: same page, swapped in from the sidebar (#resume) */
+.rsm{display:none;margin-top:var(--hero-top);max-width:820px}
+body.r .main>*:not(.rsm):not(.sfoot){display:none}body.r .rsm{display:block}
+.rsm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rsm h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(32px,3.7vw,50px);line-height:1.1;margin:0}
+.dl{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-decoration:none;color:var(--bg);background:var(--fg);padding:9px 16px;border-radius:999px;transition:background .25s}
+.dl:hover{background:#3a3c40}.dl svg{width:12px;height:12px}
+.sheet{display:block;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -28px rgba(0,0,0,.25);overflow:hidden;cursor:pointer}
+.sheet img{display:block;width:100%;height:auto}
+@media (max-width:820px){.rsm{margin-top:32px}}
+
+/* the band: hand-drawn Toronto main street. Scale is roughly 11px to a metre. */
+.band{--ink:#2a2b2e;--paper:var(--bg);--pop:var(--accent);
+  position:relative;height:238px;margin-top:56px;overflow:hidden;opacity:.66;
+  -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.3) 8%,rgba(0,0,0,.75) 16%,#000 24%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.3) 8%,rgba(0,0,0,.75) 16%,#000 24%,#000 91%,transparent)}
+.band svg{position:absolute;left:0;top:0;height:100%;width:auto;overflow:visible}
+.band .static{width:100%}
+.layer{animation:pan linear infinite;will-change:transform}
+#far{animation-duration:440s}#mid{animation-duration:230s}#near{animation-duration:105s}
+@keyframes pan{to{transform:translateX(-50%)}}
+
+/* pen weights: silhouettes heavy, structure medium, detail fine */
+.h,.m,.f,.xf,.far,.pop{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.h{stroke:var(--ink);stroke-width:1.55px}
+.m{stroke:var(--ink);stroke-width:1px}
+.f{stroke:var(--ink);stroke-width:.65px;opacity:.85}
+.xf{stroke:var(--ink);stroke-width:.5px;opacity:.5}
+.far{stroke:#b4b5b0;stroke-width:.7px}
+.haze{fill:#ececE8;stroke:none}.haze-win{fill:#e2e2dd;stroke:none}
+.pop{stroke:var(--pop);stroke-width:1.2px}
+.paper{fill:var(--paper);stroke:none}
+.pnt{stroke:var(--paper);stroke-width:.6px;stroke-linecap:round;fill:none}
+.ink{fill:var(--ink);stroke:none}
+.blue{fill:var(--pop);stroke:none}
+.glass{fill:#ecedea;stroke:none}
+.st{fill:var(--ink);font:600 5.6px var(--font-body);letter-spacing:.09em}
+.st.sm{font-size:4.4px;font-weight:500;letter-spacing:.06em}
+.st.w{fill:var(--paper)}
+.st.b{fill:var(--pop)}
+
+.bulb{fill:#f1d38a;animation:blink 1.6s steps(1) infinite}
+.bulb.b2{animation-delay:-.8s}
+@keyframes blink{50%{opacity:.2}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 3.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flash{fill:var(--pop);opacity:0;animation:flash 8s infinite}
+@keyframes flash{0%,92%,100%{opacity:0}93%{opacity:.7}96%{opacity:0}}
+
+/* actors, drawn to the same scale as the street */
+.band .runner{position:absolute;top:auto;left:31%;bottom:10.76%;height:8.07%;width:auto;overflow:visible}
+.runner .limb{stroke:var(--ink);stroke-width:2.1px;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.runner .head{fill:var(--ink)}
+.runner .pant,.runner .slv,.runner .tee .body{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.runner .pant{stroke:#f07a1a;stroke-width:3.7px}.runner .pant.bk{stroke:#d9640c}
+.runner .slv{stroke:#5b5e62;stroke-width:3.1px}.runner .slv.bk{stroke:#76797d}
+.runner .tee .body{stroke:#5b5e62;stroke-width:4.3px}.runner .hood{fill:#5b5e62}
+.runner .shoe{fill:var(--ink)}
+/* baggy cloth: the tee sways a touch and the pant hems swing a little behind each step */
+.runner .tee{transform-origin:10px 8.6px;animation:sway .55s ease-in-out infinite alternate}
+.runner .hem{transform-origin:10px 23px;animation:flap .55s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2deg)}}
+@keyframes flap{from{transform:skewX(-5deg)}to{transform:skewX(4deg)}}
+.band.fast .skater .tee{animation-duration:.3s}.band.fast .skater .hem{animation-duration:.22s}
+.runner g{transform-box:view-box}
+/* walking: thighs swing from the hip, shins bend at the knee, arms swing opposite */
+.thA,.thB{transform-origin:10px 16.5px;animation:thigh 1.1s linear infinite}
+.shA,.shB{transform-origin:10px 23px;animation:shin 1.1s linear infinite}
+.arA,.arB{transform-origin:10px 8.6px;animation:arm 1.1s ease-in-out infinite}
+.thB,.shB,.arB{animation-delay:-.55s}
+.walker{animation:step .55s ease-in-out infinite}
+@keyframes thigh{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(20deg)}}
+@keyframes shin{0%,100%{transform:rotate(4deg)}45%{transform:rotate(6deg)}70%{transform:rotate(48deg)}88%{transform:rotate(14deg)}}
+@keyframes arm{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes step{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(-.7px)}}
+/* skating when the street speeds up */
+.skater{display:none}
+.band.fast .walker{display:none}
+.band.fast .skater{display:inline;animation:ride 1.4s ease-in-out infinite}
+@keyframes ride{50%{transform:translateY(-.5px)}}
+.skater .board{stroke:var(--ink);stroke-width:1.6px;stroke-linecap:round;fill:none}
+.skater .wheel{fill:var(--ink)}
+.band.back .runner{transform:scaleX(-1)}
+/* getting on: a quick run-up, the board comes down from under the arm, then a hop onto it */
+.boardFx{display:none;transform-origin:10px 30.6px}
+.band.mounting .boardFx{display:inline;animation:boardIn .95s ease-out forwards}
+.band.mounting .jumper{animation:hopOn .95s ease-in-out forwards}
+.band.mounting .thA,.band.mounting .thB,.band.mounting .shA,.band.mounting .shB,.band.mounting .arA,.band.mounting .arB{animation-duration:.46s}
+.band.mounting .thB,.band.mounting .shB,.band.mounting .arB{animation-delay:-.23s}
+@keyframes boardIn{0%,30%{transform:translate(4.5px,-13px) rotate(-62deg)}58%{transform:translate(3px,-1px) rotate(-6deg)}66%{transform:translate(1px,0) rotate(0)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes hopOn{0%,52%{transform:translateY(0)}64%{transform:translateY(.6px)}80%{transform:translateY(-5px)}100%{transform:translateY(-1.2px)}}
+/* getting off: hop off, kick the board up and tuck it away */
+.band.dismount .boardFx{display:inline;animation:boardOut .7s ease-in forwards}
+.band.dismount .jumper{animation:hopOff .7s ease-out forwards}
+@keyframes boardOut{0%,30%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(2px,-3px) rotate(-35deg)}85%{transform:translate(4.5px,-13px) rotate(-62deg);opacity:1}100%{transform:translate(4.5px,-13px) rotate(-62deg);opacity:0}}
+@keyframes hopOff{0%{transform:translateY(-1.2px)}25%{transform:translateY(-5px)}50%,100%{transform:translateY(0)}}
+.band .car{position:absolute;top:auto;bottom:1.87%;height:6.36%;width:auto;left:-15%;animation:drive 26s linear infinite;overflow:visible}
+.car .body{fill:#cdd0d5;stroke:var(--ink);stroke-width:1.6px;stroke-linejoin:round}
+.car .win{fill:#eef0f3;stroke:var(--ink);stroke-width:1.2px}
+.car .det{fill:none;stroke:var(--ink);stroke-width:1.1px;stroke-linecap:round}
+.car .tyre{fill:var(--ink)}.car .rim{fill:#c9ccd2;stroke:var(--ink);stroke-width:.9px}
+.car .spoke{stroke:var(--ink);stroke-width:1.35px;stroke-linecap:round;fill:none}.car .lip{fill:none;stroke:#eef0f3;stroke-width:.6px}.car .hub{fill:var(--ink)}.car .pipe{fill:#9a9da3;stroke:var(--ink);stroke-width:.6px}
+@keyframes drive{0%{left:-15%}55%{left:110%}100%{left:110%}}
+
+@media (prefers-reduced-motion:reduce){.band *{animation:none!important}.band .car{left:62%}}
+
+
+/* speed lines behind the skater */
+.trail line{stroke:var(--ink);stroke-width:.9px;stroke-linecap:round;opacity:.45;stroke-dasharray:4 3;animation:trail .3s linear infinite}
+.trail line:nth-child(2){animation-duration:.24s;opacity:.3}
+@keyframes trail{to{stroke-dashoffset:7}}
+
+/* court wall: kept pale so it sits behind everything */
+.wall{fill:#efefec;stroke:none}
+.bricks{fill:none;stroke:#cfd0cb;stroke-width:.5px}
+.sil{fill:none;stroke:#55575a;stroke-width:2.1px;stroke-linecap:round;stroke-linejoin:round}
+.sil.thick{stroke-width:3.2px}.halo.thick{stroke-width:5.2px}
+.halo{fill:none;stroke:#e3e3df;stroke-width:4.2px;stroke-linecap:round;stroke-linejoin:round}
+.silf{fill:#55575a;stroke:none}.halof{fill:#e3e3df;stroke:none}
+.bone-o{stroke:#6e7073;stroke-width:3.6px;stroke-linecap:round}.bone{stroke:#d6d5cf;stroke-width:2px;stroke-linecap:round}.bone-of{fill:#6e7073}.bonef{fill:#d6d5cf}
+.thr{font:900 15.5px "Rubik",var(--font-body);letter-spacing:-.04em;stroke-linejoin:round;stroke-linecap:round}
+.thr.cloud{fill:#e6e6e2;stroke:#e6e6e2;stroke-width:7px}
+.thr.shadow{fill:#55575a;stroke:#55575a;stroke-width:3px}
+.thr.main{fill:url(#sprayfill);stroke:#3c3e41;stroke-width:2.2px;paint-order:stroke fill}
+.shine{fill:none;stroke:#fff;stroke-width:.8px;stroke-linecap:round}
+.handtag{font:400 5.4px "Sedgwick Ave Display",var(--font-body);fill:#7d7f82}
+.jr-bone-ink{stroke:var(--ink);stroke-width:3px;stroke-linecap:round}.jr-bone{stroke:var(--paper);stroke-width:1.8px;stroke-linecap:round}
+.jr-line{fill:none;stroke:var(--ink);stroke-width:.8px;stroke-linecap:round}.jr-tooth{stroke:var(--ink);stroke-width:.7px;stroke-linecap:round}
+.mural{opacity:.5}
+.jr-hat{fill:var(--paper);stroke:var(--ink);stroke-width:.9px;stroke-linejoin:round}.jr-band{fill:#cfcfca;stroke:var(--ink);stroke-width:.7px}
+.drip{stroke:#55575a;stroke-width:.6px;stroke-linecap:round}
+.tagf{fill:#d6d5cf;stroke:#6e7073;stroke-width:.55px}
+.tagi{fill:#8c8e90;stroke:#6e7073;stroke-width:.4px}
+
+/* sparing depth: soft shadows only where something projects or recedes */
+.shade{fill:#dcdcd5;stroke:none}
+.quoin{fill:#ececE8;stroke:#c9cac4;stroke-width:.45px}
+.leafv{fill:#dbe7d6;stroke:#5f7c5b;stroke-width:.4px}
+.vine{fill:none;stroke:#6f8a6c;stroke-width:.55px;stroke-linecap:round}
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
+.case{display:block;color:inherit;text-decoration:none;min-width:0}
+.case:nth-child(2){margin-top:80px}
+/* stacked layout (Dec 7 trial): one card per row, wider stage */
+.cases{grid-template-columns:minmax(0,1fr);row-gap:72px}.cases .case:nth-child(2){margin-top:0}.cases .case{max-width:720px}
+.case-media{position:relative;aspect-ratio:524/365;max-width:100%;background:var(--card);border-radius:6px;overflow:hidden;isolation:isolate}
+.case-meta{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.case-meta h3{margin:0;font-size:15px;font-weight:500;letter-spacing:-.005em;display:flex;align-items:center;gap:8px}
+.case-meta h3 .arr{opacity:0;transform:translateX(-4px);transition:.3s;color:var(--muted)}
+.case:hover .case-meta h3 .arr,.case:focus-visible .case-meta h3 .arr{opacity:1;transform:none}
+.case-media{transition:transform .7s cubic-bezier(.22,1,.36,1)}.case:hover .case-media,.case:focus-visible .case-media{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.case-media{transition:none}}
+@media (min-width:1613px){.main .band{-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.7) 96%,rgba(0,0,0,.15) 100%),linear-gradient(90deg,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.7) 96%,rgba(0,0,0,.15) 100%),linear-gradient(90deg,#000 86%,transparent);mask-composite:intersect}}
+.case-meta p{margin:0;font-size:13px;color:var(--muted)}.case-meta p.desc{color:var(--fg);opacity:.8;font-size:14px}
+.case-meta .tag{font-size:14px;color:var(--fg);opacity:.75;margin-top:4px}
+/* Play Along card: the app floats as a window on an Apple Music icon gradient stage.
+   The loop handles start as one pill, pull apart to draw the whole song bar between them, glide in to the loop points,
+   the section plays, a double tap jumps back to the loop start, then it fades and repeats. Opacity + transform only. */
+.amp{background:radial-gradient(70% 60% at 20% 0%,rgba(255,255,255,.22),transparent 70%),linear-gradient(180deg,#fd5f78 0%,#fb4762 50%,#fa2a45 100%)}
+.amp::before{content:"\266B";position:absolute;right:-18px;bottom:-70px;font-size:300px;line-height:1;color:rgba(255,255,255,.1);pointer-events:none}
+.amp .stage{position:absolute;left:0;top:0;width:524px;height:365px;transform-origin:0 0;font-family:var(--font-body);color:#fff;transition:opacity .8s cubic-bezier(.65,0,.35,1)}
+.amp.out .stage{opacity:0}
+.amp .win{position:absolute;left:38.0px;top:62.5px;width:560px;height:300px;transform-origin:0 0;transform:translateY(18px) scale(0.8);opacity:0;border-radius:34px;overflow:hidden;
+  background:radial-gradient(80% 70% at 30% 15%,rgba(120,150,200,.25),transparent 70%),linear-gradient(180deg,#3b4d6b 0%,#384259 45%,#4a3f31 100%);
+  box-shadow:0 40px 70px -28px rgba(120,0,30,.55),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity 1s cubic-bezier(.65,0,.35,1)}
+.amp.s1 .win{transform:translateY(0) scale(0.8);opacity:1}
+.amp .fi{opacity:0;translate:0 8px;transition:opacity 1s cubic-bezier(.65,0,.35,1),translate 1.4s cubic-bezier(.22,1,.36,1)}
+.amp.s3 .fi{opacity:1;translate:0 0}
+.amp.s3 .d1{transition-delay:.3s}.amp.s3 .d2{transition-delay:.5s}.amp.s3 .d3{transition-delay:.7s}.amp.s3 .d4{transition-delay:.9s}
+.amp .mk{position:absolute;left:30px;top:26px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,.8)}
+.amp .mk svg{width:12px;height:12px}
+.amp .song{position:absolute;left:186px;top:18px;display:flex;align-items:center;gap:10px}
+.amp .art{width:32px;height:32px;border-radius:6px;background:linear-gradient(145deg,#6b6b70,#3a3a3e);display:grid;place-items:center;font-size:14px;color:rgba(255,255,255,.75)}
+.amp .song b{display:block;font-size:13px;font-weight:600;white-space:nowrap}.amp .song small{display:block;font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.amp .x{position:absolute;right:26px;top:18px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:14px;color:rgba(255,255,255,.9)}
+.amp .lyr{position:absolute;left:46px;top:66px;width:320px;height:108px;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.amp .lyr ul{list-style:none;margin:0;padding:0;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.amp .lyr li{height:36px;line-height:36px;font-size:21px;font-weight:700;letter-spacing:-.01em;color:#fff;opacity:.32;white-space:nowrap;transition:opacity .6s cubic-bezier(.65,0,.35,1)}
+.amp .lyr li.on{opacity:1}
+.amp .lbar{position:absolute;left:36px;top:102px;width:3px;height:36px;border-radius:2px;background:rgba(255,255,255,.75)}
+.amp .sl{position:absolute;left:390px;width:134px;font-size:10.5px;color:rgba(255,255,255,.75)}
+.amp .sl div{display:flex;justify-content:space-between}
+.amp .sl i{display:block;margin-top:7px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.amp .sl i::after{content:"";position:absolute;inset:0;width:var(--v);background:#fff;border-radius:3px}
+.amp .ctl{position:absolute;left:0;right:0;top:186px;display:flex;justify-content:center;gap:52px;align-items:center}
+.amp .ctl svg{fill:#fff;display:block}
+/* the song bar: dim base + bright span that always sits exactly between the two handles */
+.amp .trk,.amp .zone{position:absolute;left:36px;top:234px;width:488px;height:4px;border-radius:2px;clip-path:inset(0 50.00% 0 50.00% round 2px)}
+.amp .trk{background:rgba(255,255,255,.24)}.amp .zone{background:rgba(255,255,255,.62)}
+.amp.s2 .trk,.amp.s2 .zone{clip-path:inset(0 0.00% 0 0.00% round 2px);transition:clip-path 1.9s cubic-bezier(.55,0,.15,1)}
+.amp.s3 .zone{clip-path:inset(0 68.22% 0 18.22% round 2px);transition:clip-path 1.3s cubic-bezier(.22,1,.36,1)}
+.amp .fill{position:absolute;left:124.9px;top:234px;width:66.2px;height:4px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.amp .fill.rw{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.amp .hw{position:absolute;inset:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.amp .h{position:absolute;left:0;top:221px;width:7px;height:30px;background:#fff;opacity:0;scale:.5}
+.amp .ha{border-radius:5px 0 0 5px;translate:273.0px 0}
+.amp .hb{border-radius:0 5px 5px 0;translate:279.0px 0}
+.amp.s1 .h{opacity:1;scale:1;transition:opacity .6s .45s cubic-bezier(.65,0,.35,1),scale 1s .45s cubic-bezier(.22,1,.36,1)}
+.amp.s2 .ha{translate:32.5px 0;border-radius:4px;transition:translate 1.9s cubic-bezier(.55,0,.15,1),border-radius .5s cubic-bezier(.65,0,.35,1)}
+.amp.s2 .hb{translate:520.5px 0;border-radius:4px;transition:translate 1.9s cubic-bezier(.55,0,.15,1),border-radius .5s cubic-bezier(.65,0,.35,1)}
+.amp.s3 .ha{translate:121.4px 0;transition:translate 1.3s cubic-bezier(.22,1,.36,1)}
+.amp.s3 .hb{translate:187.6px 0;transition:translate 1.3s cubic-bezier(.22,1,.36,1)}
+.amp.s2 .h,.amp.s3 .h{opacity:1;scale:1}
+.amp .tm{position:absolute;top:248px;font-size:10.5px;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+.amp .t0{left:36px}.amp .t1{right:36px}
+.amp .chip{position:absolute;left:50%;top:246px;translate:-50% 0;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-variant-numeric:tabular-nums;transition:background .5s cubic-bezier(.65,0,.35,1),scale .6s cubic-bezier(.22,1,.36,1)}
+.amp .chip svg{width:11px;height:11px}
+.amp.hit .chip{background:rgba(255,255,255,.3);scale:1.06}
+/* double tap: two soft rings and a "Double tap" hint over the lyrics */
+.amp .tap{position:absolute;left:228px;top:120px;width:0;height:0}
+.amp .tap i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:0}
+.amp .tap b{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0;transition:opacity .25s}
+.amp .tap span{position:absolute;left:-64px;top:32px;width:128px;text-align:center;font-size:11px;font-weight:600;color:#fff;background:rgba(20,24,34,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 0;opacity:0;translate:0 6px;transition:opacity .5s cubic-bezier(.65,0,.35,1),translate .8s cubic-bezier(.22,1,.36,1)}
+.amp.tp1 .tap i:nth-child(1){animation:amp-ring .7s cubic-bezier(.22,1,.36,1) forwards}
+.amp.tp2 .tap i:nth-child(2){animation:amp-ring .7s cubic-bezier(.22,1,.36,1) forwards}
+.amp.tap-on .tap b,.amp.tap-on .tap span{opacity:1;translate:0 0}
+@keyframes amp-ring{0%{opacity:.7;transform:scale(.35)}100%{opacity:0;transform:scale(1.5)}}
+.amp.rs *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.amp *{transition:none!important;animation:none!important}}
+.case-soon{display:grid;place-items:center;color:var(--muted);font-size:14px}
+
+/* TD Together card: no device, just the product's key moments on a TD-green stage.
+   Calm launch-film motion: one thing moves at a time, opacity + transform only (GPU-friendly, no animated blur), long soft settles.
+   1) the TD Together icon resolves in, 2) the home screen's combined balance, 3) the joint savings goal fills past 100%. */
+.tdt{background:radial-gradient(120% 95% at 50% 105%,#2f9a33 0%,#1d7522 40%,#135a17 75%,#0e4a12 100%)}
+.tdt .glow{position:absolute;left:50%;top:55%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(170,240,150,.3),transparent 65%);opacity:.6;scale:.9;transition:scale 2.4s cubic-bezier(.22,1,.36,1),opacity 2.4s cubic-bezier(.22,1,.36,1)}
+.tdt.s1 .glow{opacity:.85;scale:1}.tdt.done .glow{opacity:1;scale:1.25;transition-duration:1.6s}
+.tdt .amb{position:absolute;inset:-30%;background:radial-gradient(40% 35% at 30% 30%,rgba(255,255,255,.09),transparent 70%);pointer-events:none}
+@keyframes tdt-amb{to{transform:translate(22%,14%)}}
+.tdt .stage{position:absolute;left:0;top:0;width:524px;height:365px;transform-origin:0 0;font-family:var(--font-body);color:#111;transition:opacity .8s cubic-bezier(.65,0,.35,1)}
+.tdt .cam{position:absolute;inset:0;transform-origin:52% 52%;transition:transform 5s cubic-bezier(.3,0,.2,1)}
+
+.tdt .c,.tdt .tlogo .ic,.tdt .mark,.tdt .wm{will-change:transform,opacity}
+/* logo: resolves in big and centred with a light glint, then glides to the top-left as a brand mark */
+.tdt .tlogo{position:absolute;left:214px;top:96px;width:96px;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.tdt .tlogo .ic{position:relative;width:96px;height:96px;border-radius:22px;overflow:hidden;box-shadow:0 22px 40px -14px rgba(0,0,0,.45);scale:.9;opacity:0;transition:scale 1.4s cubic-bezier(.22,1,.36,1),opacity 1s cubic-bezier(.65,0,.35,1)}
+.tdt .tlogo svg{display:block;width:96px;height:96px}
+.tdt .tlogo .gl{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);translate:-120% 0;transition:translate 1.2s .75s cubic-bezier(.65,0,.35,1)}
+.tdt .tlogo .roof{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:150;transition:stroke-dashoffset .9s .3s cubic-bezier(.65,0,.35,1)}
+.tdt .tlogo .d1,.tdt .tlogo .d2{scale:0;transform-box:fill-box;transform-origin:center;transition:scale .7s cubic-bezier(.34,1.5,.64,1)}
+.tdt .tlogo .d1{transition-delay:.8s}.tdt .tlogo .d2{transition-delay:.95s}
+.tdt .tlogo .wm{position:absolute;left:50%;top:112px;translate:-50% 10px;white-space:nowrap;color:#fff;font-size:20px;font-weight:600;letter-spacing:-.01em;opacity:0;transition:opacity 1s .6s cubic-bezier(.65,0,.35,1),translate 1.4s .6s cubic-bezier(.22,1,.36,1)}
+.tdt.s1 .tlogo .ic{scale:1;opacity:1}.tdt.s1 .tlogo .roof{stroke-dashoffset:0}.tdt.s1 .tlogo .d1,.tdt.s1 .tlogo .d2{scale:1}
+.tdt.s1 .tlogo .wm{opacity:1;translate:-50% 0}
+.tdt.s2 .tlogo{transform:translate(-190px,-76px) scale(.36)}
+.tdt.s2 .tlogo .wm{opacity:0;translate:-50% -6px;transition:opacity .5s cubic-bezier(.65,0,.35,1),translate .6s cubic-bezier(.65,0,.35,1)}
+.tdt .mark{position:absolute;left:62px;top:30px;color:#fff;font-size:13px;font-weight:600;opacity:0;translate:-8px 0;transition:opacity .8s cubic-bezier(.65,0,.35,1),translate 1s cubic-bezier(.22,1,.36,1)}
+.tdt.s2 .mark{opacity:1;translate:0 0;transition-delay:.8s}
+.tdt .c{position:absolute;background:#fff;border-radius:20px;box-shadow:0 30px 50px -22px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.08)}
+/* scene 2: the home screen's combined balance */
+.tdt .bal{left:112px;top:108px;width:300px;height:160px;padding:18px 20px;opacity:0;translate:0 24px;scale:.97;z-index:1;transition:opacity 1s cubic-bezier(.65,0,.35,1),translate 1.4s cubic-bezier(.22,1,.36,1),scale 1.4s cubic-bezier(.22,1,.36,1)}
+.tdt.s2 .bal{opacity:1;translate:0 0;scale:1;transition-delay:.55s}
+.tdt.s3 .bal{opacity:.55;translate:-112px -54px;scale:.7;transition-duration:1.3s;transition-delay:0s}
+.tdt .bal small{display:block;font-size:9.5px;letter-spacing:.07em;color:#777;text-transform:uppercase}
+.tdt .bal .big{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:5px;font-variant-numeric:tabular-nums}
+.tdt .bal em{font-style:normal;font-size:11px;color:#1a8f2e;font-weight:600}
+.tdt .bal .who{position:absolute;right:18px;top:16px;display:flex}
+.tdt .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:600;color:#fff;border:2px solid #fff}
+.tdt .av+.av{margin-left:-8px}.tdt .e{background:#534ab7}.tdt .sy{background:#30b1d8}
+.tdt .bal svg{position:absolute;left:0;bottom:12px;width:100%;height:46px}
+.tdt .bal .ln{fill:none;stroke:#1ea436;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.5s .55s cubic-bezier(.65,0,.35,1)}
+.tdt .bal .ar{fill:url(#tdtg);opacity:0;transition:opacity 1s 1.1s cubic-bezier(.65,0,.35,1)}
+.tdt.s2 .bal .ln{stroke-dashoffset:0}.tdt.s2 .bal .ar{opacity:1}
+/* scene 3: the joint savings goal, ring centred with the amount inside */
+.tdt .goal{z-index:3;left:136px;top:62px;width:252px;height:268px;overflow:hidden;opacity:0;translate:0 36px;scale:.97;transition:opacity 1s cubic-bezier(.65,0,.35,1),translate 1.4s cubic-bezier(.22,1,.36,1),scale 1.4s cubic-bezier(.22,1,.36,1),box-shadow 1.4s cubic-bezier(.22,1,.36,1)}
+.tdt.s3 .goal{opacity:1;translate:0 0;scale:1;transition-delay:.35s}
+.tdt.done .goal{box-shadow:0 34px 60px -22px rgba(0,0,0,.55),0 0 0 1px rgba(30,164,54,.12),0 0 48px rgba(160,240,140,.35)}
+
+.tdt .goal::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);translate:-130% 0;pointer-events:none}
+
+.tdt .goal .t{position:absolute;left:0;right:0;top:18px;text-align:center;font-size:15px;font-weight:600}
+.tdt .goal svg{position:absolute;left:0;top:0;width:252px;height:268px;overflow:visible}
+.tdt .goal .trk{fill:none;stroke:#ececec;stroke-width:13;stroke-linecap:round}
+.tdt .goal .bar{fill:none;stroke:#1ea436;stroke-width:13;stroke-linecap:round}
+.tdt .goal .over{fill:none;stroke:#0b6a1c;stroke-width:13;stroke-linecap:round;transition:opacity .3s}
+.tdt .goal .halo{fill:none;stroke:#1ea436;stroke-width:13;opacity:0}
+.tdt.done .goal .halo{animation:tdt-halo 1.6s cubic-bezier(.22,1,.36,1)}
+@keyframes tdt-halo{0%{opacity:.35;stroke-width:13}100%{opacity:0;stroke-width:46}}
+.tdt .goal .mid{position:absolute;left:0;right:0;top:100px;text-align:center}
+.tdt .goal .amt{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tdt .goal .of{margin-top:4px;font-size:10.5px;color:#777;font-variant-numeric:tabular-nums}
+.tdt .goal .pill{display:inline-block;margin-top:8px;font-size:8.5px;font-weight:600;letter-spacing:.05em;color:#333;background:#ececec;border-radius:999px;padding:4px 8px;transition:background .5s cubic-bezier(.65,0,.35,1),color .5s cubic-bezier(.65,0,.35,1),transform .8s cubic-bezier(.34,1.5,.64,1)}
+.tdt.done .goal .pill{background:#1ea436;color:#fff;transform:scale(1.05)}
+.tdt .goal .foot{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#666;border-top:1px solid #f0f0f0;padding-top:11px}
+.tdt .goal .foot b{display:block;color:#111;font-size:12px;font-weight:600;margin-top:1px;font-variant-numeric:tabular-nums}
+.tdt .goal .foot .who{display:flex}.tdt .goal .foot .av{width:22px;height:22px;font-size:9.5px}
+/* background supporting pieces: a shared bill and the contributions split, out of focus behind the goal */
+.tdt .tbill{z-index:1;left:398px;top:112px;width:100px;height:124px;padding:12px;opacity:0;translate:10px 0;scale:.84;transition:opacity 1.2s 1.3s cubic-bezier(.65,0,.35,1),translate 1.6s 1.3s cubic-bezier(.22,1,.36,1)}
+.tdt .tcon{z-index:1;left:22px;top:258px;width:200px;height:48px;padding:10px 14px;border-radius:14px;opacity:0;translate:0 10px;scale:.84;transition:opacity 1.2s 1.45s cubic-bezier(.65,0,.35,1),translate 1.6s 1.45s cubic-bezier(.22,1,.36,1)}
+.tdt.s3 .tbill,.tdt.s3 .tcon{opacity:.5;translate:0 0}
+.tdt .tbill .top{display:flex;align-items:center;justify-content:space-between}.tdt .tbill .top>span:first-child{display:flex}
+.tdt .tbill .av{width:20px;height:20px;font-size:9px}.tdt .tbill .av+.av{margin-left:-7px}
+.tdt .tbill .days{white-space:nowrap;font-size:8px;font-weight:600;color:#a15c00;background:#fff1d6;border-radius:6px;padding:2px 5px}
+.tdt .tbill b{display:block;margin-top:16px;font-size:12px;font-weight:600}
+.tdt .tbill small{display:block;font-size:9px;color:#888;margin-top:2px}
+.tdt .tbill strong{display:block;margin-top:9px;font-size:14px;font-weight:700}
+.tdt .tcon .bars{display:flex;gap:3px;height:7px}
+.tdt .tcon .bars i{display:block;border-radius:4px;background:#30b1d8;width:47%}.tdt .tcon .bars i+i{background:#534ab7;width:53%}
+
+.tdt .tcon .lg{display:flex;justify-content:space-between;margin-top:8px;font-size:9.5px;color:#555}.tdt .tcon .lg b{color:#111;font-weight:600}
+/* soft sparkles instead of confetti: small round lights that drift out and fade */
+.tdt .burst i{z-index:4;position:absolute;left:262px;top:112px;width:5px;height:5px;border-radius:50%;opacity:0;box-shadow:0 0 8px currentColor}
+
+@keyframes tdt-burst{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+.tdt.out .stage{opacity:0}
+/* loop reset: snap back invisibly instead of rewinding on screen */
+.tdt.rs *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.tdt *{transition:none!important;animation:none!important}}
+@media (max-width:820px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;box-shadow:none;clip-path:none;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px;padding-block:18px 10px}
+  .nav{margin-top:0;flex-direction:row;flex-wrap:wrap;gap:4px 22px;font-size:12.5px}.nav a{display:inline-block;padding-block:6px}.sfoot a{display:inline-block;padding-block:6px}
+  .sub,.grp .chev{display:none}
+  .main{padding:16px 0 96px;max-width:none}
+  .top{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);margin-top:72px;gap:20px}
+  .band{height:172px;margin-top:48px}
+  .cases{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:56px}
+  .case:nth-child(2){margin-top:0}
+}
+.skip{position:absolute;left:16px;top:-48px;z-index:60;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.main:focus{outline:none}
+@media print{body{background:#fff!important}.skip,.side,.sfoot,.band,.ctip,.dl{display:none!important}.page{display:block;padding:0}.main{padding:0;max-width:none}.hero,.abt{margin-top:0}.rsm{margin-top:0;max-width:none}body.r .rsm-top{display:none}.sheet{border:0;box-shadow:none;margin:0;border-radius:0}.case-media{break-inside:avoid}@page{margin:12mm}}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <aside class="side">
+    <a class="name" href="#">Evan Gombocz<span class="ttl">Product Designer · Toronto</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" data-v="work" aria-current="page">Work</a>
+      <a href="#about" data-v="about">About</a>
+      <a href="#resume" data-v="resume">Resume</a>
+      <div class="grp"><a href="passions.html">Passions<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg></a>
+        <div class="drop"><div><div class="sub"><a href="passions.html#photography">Photography</a><a href="passions.html#cinematography">Cinematography</a><a href="passions.html#graphic-design">Graphic Design</a></div></div></div></div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+
+    <section class="hero">
+      <div>
+        <h1>Evan Gombocz turns user insight into solutions, then develops them with AI.</h1>
+        <div class="meta">
+          <div class="subs">
+            <span class="role">Skills</span>
+            <span class="skills">Product Strategy, User Research, Usability Testing, IA, Interaction Design, Prototyping, Design Systems and Accessibility.</span>
+          </div>
+          <div class="subs tk">
+            <span class="role">Toolkit</span>
+            <span class="skills">Figma · Claude · Dovetail · Jira</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" id="band" role="img" aria-label="An animated, hand-drawn Toronto street: a runner jogs past brick storefronts, a cinema, a record shop, a gallery, a camera shop and an auto garage while a blue coupe drives along the streetcar tracks.">
+      <svg class="static" viewBox="0 -50 1000 270" preserveAspectRatio="none" aria-hidden="true">
+        <line class="m" x1="0" y1="178.5" x2="1000" y2="178.5" vector-effect="non-scaling-stroke"></line>
+        <line class="h" x1="0" y1="192.5" x2="1000" y2="192.5" vector-effect="non-scaling-stroke"></line>
+        <line class="f" x1="0" y1="204" x2="1000" y2="204" vector-effect="non-scaling-stroke"></line>
+        <line class="f" x1="0" y1="206" x2="1000" y2="206" vector-effect="non-scaling-stroke"></line>
+        <line class="f" x1="0" y1="213" x2="1000" y2="213" vector-effect="non-scaling-stroke"></line>
+        <line class="f" x1="0" y1="215" x2="1000" y2="215" vector-effect="non-scaling-stroke"></line>
+      </svg>
+      <svg id="far" class="layer" aria-hidden="true"></svg>
+      <svg id="mid" class="layer" aria-hidden="true"></svg>
+      <svg id="near" class="layer" aria-hidden="true"></svg>
+      <svg class="car" viewBox="0 0 140 44" aria-hidden="true">
+        <path class="body" d="M10 37.6 L6 35.4 Q4.4 30 5 25.5 L7 18.6 Q8.4 16.2 11 16 L27 15.4 Q37 7 52 4.6 Q64 3.4 72 4.8 Q79 7 89 16.4 L120 19.6 Q130 20.8 134.4 23.4 Q137.4 26 137.2 30.5 L136.2 35.8 L132 37.6 L121.3 37.6 A11.5 11.5 0 0 0 100.7 37.6 L41.3 37.6 A11.5 11.5 0 0 0 20.7 37.6 Z"></path>
+        <path class="win" d="M86.4 16.3 Q79 9 71.6 6.6 Q63 5.4 54 6.6 Q45.5 8.6 37.8 14.8 L43 15.3 Q44 16.4 45.6 16.4 Z"></path>
+        <path class="det" d="M62.4 5.8 L62 16.4 M87.6 17 Q86.4 27 87 36.6 M55 16.6 Q54 27 54.6 36.6 M20 23 Q70 21.6 128 24.4 M42.6 35 L100 35 M84 15.6 L88.4 13.6 L89.8 16.2 M73 20.2 L78 20.2 M11 16 L14.4 15 M6.6 33.2 L14 33.6 M126 31.6 L134.6 31.8"></path>
+        <path class="det" d="M128.6 22.2 Q133.2 22.6 135.8 24.6 L129 25.4 Z M6.6 19.2 L15 19.6 L14.6 22 L6 21.6 Z M95 24.4 L102 24.6 L101.4 26.2 L94.8 26 Z"></path>
+        <rect class="pipe" x="7.4" y="37" width="3.6" height="1.6" rx=".8"></rect><rect class="pipe" x="12" y="37.2" width="3.6" height="1.6" rx=".8"></rect>
+        <circle class="tyre" cx="31" cy="32.5" r="9.7"></circle><circle class="rim" cx="31" cy="32.5" r="7.7"></circle><path class="spoke" d="M31.00 30.40L30.01 25.47M31.00 30.40L31.99 25.47M33.00 31.85L37.38 29.39M33.00 31.85L37.99 31.27M32.23 34.20L35.93 37.61M32.23 34.20L34.33 38.77M29.77 34.20L27.67 38.77M29.77 34.20L26.07 37.61M29.00 31.85L24.01 31.27M29.00 31.85L24.62 29.39"></path><circle class="lip" cx="31" cy="32.5" r="7.1"></circle><circle class="hub" cx="31" cy="32.5" r="1.9"></circle><circle class="tyre" cx="111" cy="32.5" r="9.7"></circle><circle class="rim" cx="111" cy="32.5" r="7.7"></circle><path class="spoke" d="M111.00 30.40L110.01 25.47M111.00 30.40L111.99 25.47M113.00 31.85L117.38 29.39M113.00 31.85L117.99 31.27M112.23 34.20L115.93 37.61M112.23 34.20L114.33 38.77M109.77 34.20L107.67 38.77M109.77 34.20L106.07 37.61M109.00 31.85L104.01 31.27M109.00 31.85L104.62 29.39"></path><circle class="lip" cx="111" cy="32.5" r="7.1"></circle><circle class="hub" cx="111" cy="32.5" r="1.9"></circle>
+      </svg>
+      <svg class="runner" viewBox="0 0 20 33" aria-hidden="true">
+        <g class="boardFx">
+          <path class="board" d="M2.6 29.4 Q3.4 30.8 5 30.8 L15 30.8 Q16.6 30.8 17.4 29.4"></path>
+          <circle class="wheel" cx="5.6" cy="32" r="1"></circle><circle class="wheel" cx="14.4" cy="32" r="1"></circle>
+        </g>
+        <g class="jumper">
+        <g class="walker">
+          <circle class="head" cx="10.6" cy="3.6" r="2.8"></circle>
+          <g class="arB"><line class="limb" x1="10" y1="8.6" x2="10" y2="15.4"></line><line class="slv bk" x1="10" y1="8.8" x2="10.2" y2="12.2"></line></g>
+          <g class="thB"><line class="limb" x1="10" y1="16.5" x2="10" y2="23"></line><line class="pant bk" x1="10" y1="16.6" x2="10.1" y2="23.2"></line><g class="shB"><line class="limb" x1="10" y1="23" x2="10" y2="29.4"></line><line class="pant bk hem" x1="10.1" y1="23" x2="10.2" y2="28.3"></line><ellipse class="shoe" cx="10.9" cy="29.6" rx="1.8" ry=".85"></ellipse></g></g>
+          <g class="thA"><line class="limb" x1="10" y1="16.5" x2="10" y2="23"></line><line class="pant" x1="10" y1="16.6" x2="10.1" y2="23.2"></line><g class="shA"><line class="limb" x1="10" y1="23" x2="10" y2="29.4"></line><line class="pant hem" x1="10.1" y1="23" x2="10.2" y2="28.3"></line><ellipse class="shoe" cx="10.9" cy="29.6" rx="1.8" ry=".85"></ellipse></g></g>
+          <g class="tee"><ellipse class="hood" cx="8.3" cy="8.3" rx="1.7" ry="1.3"></ellipse><line class="body" x1="10.2" y1="8.4" x2="10" y2="16.4"></line></g>
+          <g class="arA"><line class="limb" x1="10" y1="8.6" x2="10" y2="15.4"></line><line class="slv" x1="10" y1="8.8" x2="10.2" y2="12.2"></line></g>
+        </g>
+        </g>
+        </g>
+        <g class="skater">
+          <g class="trail"><line x1="-7" y1="13" x2="1" y2="13"></line><line x1="-10" y1="20" x2="0" y2="20"></line><line x1="-6" y1="27" x2="1.5" y2="27"></line></g>
+          <circle class="head" cx="11.4" cy="6" r="2.8"></circle>
+          <polyline class="limb" points="10,18 7.6,23.6 6,29.2"></polyline>
+          <polyline class="limb" points="10,18 12.6,23.4 14.2,29.2"></polyline>
+          <polyline class="pant bk hem" points="10,18 7.6,23.6 6.4,28.2"></polyline>
+          <polyline class="pant hem" points="10,18 12.6,23.4 13.9,28.2"></polyline>
+          <ellipse class="shoe" cx="6.3" cy="29.4" rx="1.8" ry=".85"></ellipse><ellipse class="shoe" cx="14.4" cy="29.4" rx="1.8" ry=".85"></ellipse>
+          <g class="tee"><ellipse class="hood" cx="9.2" cy="10.4" rx="1.7" ry="1.3"></ellipse><line class="body" x1="11" y1="10.4" x2="10.1" y2="17.8"></line></g>
+          <polyline class="limb" points="10.8,11.4 7.4,13.4 5,13"></polyline><line class="slv bk" x1="10.8" y1="11.4" x2="8" y2="13"></line>
+          <polyline class="limb" points="10.8,11.4 14.4,12.4 16.6,11.4"></polyline><line class="slv" x1="10.8" y1="11.4" x2="13.8" y2="12.2"></line>
+          <path class="board" d="M2.6 29.4 Q3.4 30.8 5 30.8 L15 30.8 Q16.6 30.8 17.4 29.4"></path>
+          <circle class="wheel" cx="5.6" cy="32" r="1"></circle><circle class="wheel" cx="14.4" cy="32" r="1"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <h2 class="vh" id="work-h">Selected work</h2>
+    <section class="cases" aria-labelledby="work-h">
+      <a class="case" href="td-together.html" aria-label="TD Together case study">
+        <div class="case-media tdt" aria-hidden="true">
+          <div class="glow"></div><div class="amb"></div>
+          <div class="stage"><div class="cam">
+            <div class="tlogo"><div class="ic"><svg viewBox="0 0 160 160"><rect width="160" height="160" rx="36" fill="#217e1a"/><path class="roof" d="M30 80 L80 36 L130 80"/><circle class="d1" cx="62" cy="106" r="13" fill="#fff"/><circle class="d2" cx="98" cy="106" r="13" fill="#a8dca0"/></svg><i class="gl"></i></div><div class="wm">TD Together</div></div>
+            <div class="mark">TD Together</div>
+            <div class="c bal"><small>Evan &amp; Sydney&rsquo;s combined balance</small><span class="big">$37,425.31</span><em>+$1,240.18 (3.4%) this year</em>
+              <div class="who"><i class="av e">E</i><i class="av sy">S</i></div>
+              <svg viewBox="0 0 300 46" preserveAspectRatio="none"><defs><linearGradient id="tdtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1ea436" stop-opacity=".18"/><stop offset="1" stop-color="#1ea436" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M0 40 L18 34 L30 37 L44 27 L56 31 L72 21 L86 25 L100 15 L114 20 L130 12 L146 16 L160 9 L176 13 L192 6 L208 10 L226 4 L244 8 L262 3 L300 1 L300 46 L0 46 Z"/><path class="ln" d="M0 40 L18 34 L30 37 L44 27 L56 31 L72 21 L86 25 L100 15 L114 20 L130 12 L146 16 L160 9 L176 13 L192 6 L208 10 L226 4 L244 8 L262 3 L300 1"/></svg></div>
+            <div class="c tbill"><div class="top"><span><i class="av e">E</i><i class="av sy">S</i></span><span class="days">3 days</span></div><b>Hydro</b><small>Sat, Nov 14</small><strong>$142.60</strong></div>
+            <div class="c tcon"><div class="bars"><i></i><i></i></div><div class="lg"><span><b>You</b> 47%</span><span><b>Evan</b> 53%</span></div></div>
+            <div class="c goal"><div class="t">Emergency Fund</div>
+              <svg viewBox="0 0 252 268"><path class="trk" d="M56.7 168.0 A80 80 0 1 1 195.3 168.0"/><path class="halo" d="M56.7 168.0 A80 80 0 1 1 195.3 168.0"/><path class="bar" d="M56.7 168.0 A80 80 0 1 1 195.3 168.0" pathLength="100" stroke-dasharray="60 200"/><path class="over" d="M56.7 168.0 A80 80 0 1 1 195.3 168.0" pathLength="100" stroke-dasharray="0 200" style="opacity:0"/></svg>
+              <div class="mid"><div class="amt">$12,000.45</div><div class="of">of $20,000 &middot; <span class="pv">60</span>%</div><div class="pill">JOINT HISA</div></div>
+              <div class="foot"><div><span class="ll">Left to save</span><b class="lv">$7,999.55</b></div><div class="who"><i class="av e">E</i><i class="av sy">S</i></div></div></div>
+            <div class="burst"><i style="--x:95px;--y:-1px;background:#ffffff;color:#ffffff;animation-delay:0.17s"></i><i style="--x:81px;--y:36px;background:#c9f5bd;color:#c9f5bd;animation-delay:0.11s"></i><i style="--x:55px;--y:60px;background:#9be38f;color:#9be38f;animation-delay:0.11s"></i><i style="--x:-8px;--y:59px;background:#ffffff;color:#ffffff;animation-delay:0.05s"></i><i style="--x:-40px;--y:79px;background:#e6ffd9;color:#e6ffd9;animation-delay:0.12s"></i><i style="--x:-89px;--y:58px;background:#ffffff;color:#ffffff;animation-delay:0.17s"></i><i style="--x:-98px;--y:-4px;background:#c9f5bd;color:#c9f5bd;animation-delay:0.03s"></i><i style="--x:-88px;--y:-26px;background:#9be38f;color:#9be38f;animation-delay:0.01s"></i><i style="--x:-48px;--y:-52px;background:#ffffff;color:#ffffff;animation-delay:0.01s"></i><i style="--x:-1px;--y:-72px;background:#e6ffd9;color:#e6ffd9;animation-delay:0.15s"></i><i style="--x:50px;--y:-68px;background:#ffffff;color:#ffffff;animation-delay:0.09s"></i><i style="--x:81px;--y:-33px;background:#c9f5bd;color:#c9f5bd;animation-delay:0.05s"></i></div>
+          </div></div>
+        </div>
+        <div class="case-meta"><h3>TD Together <span class="arr">&rarr;</span></h3><p class="desc">Shared goals for couples, without merging accounts</p><p>TD Bank &bull; Prototype &bull; 2026</p></div>
+      </a>
+      <a class="case" id="play-along" href="play-along.html" aria-label="Apple Music Play Along case study">
+        <div class="case-media amp" aria-hidden="true">
+          <div class="stage"><div class="win">
+            <div class="mk fi"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 1.5h4l2 9H2z"/><path d="M6 8.5 8.6 3.2"/></svg>Play Along</div>
+            <div class="song fi d1"><span class="art">&#9835;</span><span><b>Do I Wanna Know? (Live At the BBC)</b><small>Hozier</small></span></div>
+            <div class="x fi d1">&times;</div>
+            <div class="lyr fi d2"><ul><li>Is the night still young</li><li>out on the avenue?</li><li>Do the streetlights hum</li><li>a song you never knew</li><li>tonight</li></ul></div>
+            <div class="lbar fi d2"></div>
+            <div class="sl fi d4" style="top:104px"><div><span>Vocals</span><span>30%</span></div><i style="--v:30%"></i></div>
+            <div class="sl fi d4" style="top:144px"><div><span>Speed</span><span>75%</span></div><i style="--v:75%"></i></div>
+            <div class="ctl fi d3"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="3" width="2.4" height="12" rx="1"/><path d="M16 3.5v11L6 9z"/></svg><svg width="22" height="24" viewBox="0 0 22 24"><path d="M4 2.5 20 12 4 21.5z"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><rect x="13.6" y="3" width="2.4" height="12" rx="1"/><path d="M2 3.5v11L12 9z"/></svg></div>
+            <div class="trk"></div><div class="zone"></div><div class="fill"></div>
+            <div class="hw"><div class="h ha"></div><div class="h hb"></div></div>
+            <div class="tm t0 fi d1">0:47</div><div class="tm t1 fi d1">&minus;3:31</div>
+            <div class="chip fi d2"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5V5a2 2 0 0 1 2-2h6M8 1l2 2-2 2M10 6.5V7a2 2 0 0 1-2 2H2M4 11 2 9l2-2"/></svg>0:47 &ndash; 1:22</div>
+            <div class="tap"><i></i><i></i><b></b><span>Double tap to replay</span></div>
+          </div></div>
+        </div>
+        <div class="case-meta"><h3>Play Along <span class="arr">&rarr;</span></h3><p class="desc">Loop and practise any part of a song in Apple Music</p><p>Apple Music &bull; Concept &bull; 2026</p></div>
+      </a>
+    </section>
+    <section class="abt" aria-label="About">
+      <h1>Hi, I'm Evan. I design from what people actually say, then build it so it can be tested.</h1>
+      <div class="abt-grid">
+        <div class="abt-copy">
+          <p>I'm a UX Design student at Wilfrid Laurier University, finishing my Honours Bachelor of Design in spring 2027. I like starting with people: talking to them, finding the pattern in what they say, and turning it into something they can actually use.</p>
+          <p>Lately that has meant concepts like TD Together, a shared-finances feature for couples shaped by interviews with 10 partners, and Play Along, a practice mode for musicians inside Apple Music. I design in Figma, then build working prototypes with AI-assisted code so ideas can be tried, not just looked at.</p>
+          <p>Since 2023 I've also been Multimedia Coordinator and Student Lead Cinematographer at Laurier, shooting, editing and colour grading for a 30-person media team. I also plan content for Laurier's Instagram, which earned 2.6M views in the Fall 2026 term. Video taught me pacing, attention to detail and how to take feedback, and all three show up in my design work.</p>
+          <p>Away from the screen I'm usually out with a camera, on a run or a basketball court, around cars, or deep in a film or an album.</p>
+          <p>I'm looking for product and UX design internships, especially in banking and fintech. If that sounds like your team, I'd love to talk.</p>
+        </div>
+        <dl class="abt-facts">
+          <div><dt>Education</dt><dd>Honours Bachelor of Design, UX Design<br><span class="sm">Wilfrid Laurier University · 2027</span></dd></div>
+          <div><dt>Experience</dt><dd>Multimedia Coordinator &amp; Student Lead Cinematographer<br><span class="sm">Wilfrid Laurier University · 2023 – Present</span></dd></div>
+          <div><dt>Also work in</dt><dd>DaVinci Resolve, Adobe Creative Suite, Framer, HTML, CSS and React</dd></div>
+          <div><dt>Certification</dt><dd>Google UX Design Professional Certificate</dd></div>
+          <div><dt>Outside of design</dt><dd>Photography, running, basketball, cars, film and music<br><a href="passions.html">See my photo and film work</a></dd></div>
+          <div><dt>Say hello</dt><dd><a href="mailto:evangombocz@gmail.com">evangombocz@gmail.com</a><br><a href="https://www.linkedin.com/in/evan-gombocz-b3a3b7258" target="_blank" rel="noopener">LinkedIn</a></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="rsm" aria-label="Resume">
+      <div class="rsm-top"><h1>Resume</h1><a class="dl js-dl" id="rsm-pdf" href="resume/evan-gombocz-resume.pdf" download="Evan-Gombocz-Resume.pdf">Download PDF<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.5v7M3 5.5l3 3 3-3M2 10.5h8"/></svg></a></div>
+      <a class="sheet js-dl" href="#" aria-label="Download Evan Gombocz resume (PDF)"><img src="resume/resume.png" loading="lazy" decoding="async" alt="Evan Gombocz resume: education, featured projects (TD Together, Play Along for Apple Music), experience and skills" width="1700" height="2200"></a>
+    </section>
+    <footer class="sfoot" aria-label="Contact">
+      <a href="https://www.linkedin.com/in/evan-gombocz-b3a3b7258" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:evangombocz@gmail.com" class="js-copy" data-email="evangombocz@gmail.com" title="Copy email address">Email</a>
+      <a href="https://www.instagram.com/evn.anthony/" target="_blank" rel="noopener">Instagram</a>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg", W=1600, H=220, HEAD=50, B=178, GF=48, UF=36, FOCUS=830, GARAGE_R=900; // FOCUS: the garage under the CN Tower
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(1);
+const j=a=>(R()*2-1)*a, f2=n=>Math.round(n*100)/100;
+
+/* ---- pen: each edge is its own stroke, very slightly bowed, with a tiny overshoot ---- */
+function edge(a,b){
+  const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+  const o1=Math.min(.5,L*.03)*R(),o2=Math.min(.5,L*.03)*R(),w=Math.min(.18,L*.015);
+  const x1=a[0]-ux*o1+j(w),y1=a[1]-uy*o1+j(w),x2=b[0]+ux*o2+j(w),y2=b[1]+uy*o2+j(w);
+  const bow=j(Math.min(.45,L*.008)),mx=(x1+x2)/2-uy*bow,my=(y1+y2)/2+ux*bow;
+  return `M${f2(x1)} ${f2(y1)}Q${f2(mx)} ${f2(my)} ${f2(x2)} ${f2(y2)}`}
+function pl(g,pts,cls,closed){let d="";const n=pts.length;for(let i=0;i<(closed?n:n-1);i++)d+=edge(pts[i],pts[(i+1)%n]);return el("path",{d,class:cls},g)}
+function ln(g,x1,y1,x2,y2,cls){return el("path",{d:edge([x1,y1],[x2,y2]),class:cls||"f"},g)}
+function rc(g,x,y,w,h,cls){return pl(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],cls,true)}
+function fill(g,x,y,w,h,cls){return el("rect",{x,y,width:w,height:h,class:cls||"paper"},g)}
+function box(g,x,y,w,h,cls,fc){fill(g,x,y,w,h,fc||"paper");return rc(g,x,y,w,h,cls||"m")}
+function poly(g,pts,cls){return el("polygon",{points:pts.map(p=>p.join(",")).join(" "),class:cls||"paper"},g)}
+function txt(g,x,y,s,cls,anchor){const t=el("text",{x,y,class:"st "+(cls||""),"text-anchor":anchor||"middle"},g);t.textContent=s;return t}
+function canopy(g,cx,cy,r){ // a soft, lumpy tree canopy
+  const n=12,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.9+R()*.16);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.86])}
+  let d=`M${f2(pts[0][0])} ${f2(pts[0][1])}`;for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;d+=`Q${f2(mx+(mx-cx)*.2)} ${f2(my+(my-cy)*.2)} ${f2(q[0])} ${f2(q[1])}`}
+  el("path",{d,class:"paper"},g);el("path",{d,class:"m"},g)}
+
+function canopyE(g,cx,cy,rx,ry){ // a smooth canopy: one clean shape, slightly flat underneath
+  const d=`M${f2(cx-rx)} ${f2(cy+ry*.25)} C${f2(cx-rx)} ${f2(cy-ry*.75)} ${f2(cx-rx*.55)} ${f2(cy-ry)} ${f2(cx)} ${f2(cy-ry)} C${f2(cx+rx*.55)} ${f2(cy-ry)} ${f2(cx+rx)} ${f2(cy-ry*.75)} ${f2(cx+rx)} ${f2(cy+ry*.25)} C${f2(cx+rx)} ${f2(cy+ry*.8)} ${f2(cx+rx*.4)} ${f2(cy+ry)} ${f2(cx)} ${f2(cy+ry*.92)} C${f2(cx-rx*.4)} ${f2(cy+ry)} ${f2(cx-rx)} ${f2(cy+ry*.8)} ${f2(cx-rx)} ${f2(cy+ry*.25)} Z`;
+  el("path",{d,class:"paper"},g);el("path",{d,class:"m"},g)}
+function boughs(g,x,y0,y1,spread){ // a few fine branches showing through the canopy
+  ln(g,x,y0,x,y1,"f");ln(g,x,y0-(y0-y1)*.35,x-spread,y1+(y0-y1)*.15,"f");ln(g,x,y0-(y0-y1)*.55,x+spread*.9,y1+(y0-y1)*.05,"f")}
+function tree(g,x,base,s,type){ // five kinds of street and park tree
+  if(type==="maple"){ln(g,x,base,x,base-s*1.25,"h");canopyE(g,x,base-s*1.75,s*.6,s*.52)}
+  else if(type==="column"){ln(g,x,base,x,base-s*.85,"h");canopyE(g,x,base-s*1.8,s*.3,s*.98);ln(g,x,base-s*.9,x,base-s*2.4,"f")}
+  else if(type==="spruce"){ln(g,x,base,x,base-s*.5,"h");for(let i=0;i<4;i++){const w=s*(.62-i*.12),yb=base-s*.4-i*s*.45,pts=[[x-w,yb],[x,yb-s*.62],[x+w,yb]];poly(g,pts);pl(g,pts,"m",true)}}
+  else if(type==="locust"){ln(g,x,base,x,base-s*1.05,"h");canopyE(g,x,base-s*1.6,s*.78,s*.42);boughs(g,x,base-s*1.1,base-s*1.85,s*.5)}
+  else if(type==="sapling"){ln(g,x,base,x,base-s*1.05,"m");ln(g,x+2.2,base,x+2.2,base-s*.7,"xf");ln(g,x,base-s*.55,x+2.2,base-s*.55,"xf");canopyE(g,x,base-s*1.32,s*.3,s*.3)}}
+
+/* ---- windows: one consistent sash style per building ---- */
+function sash(g,x,y,w,h,top,blind){
+  fill(g,x,y,w,h,"glass");fill(g,x,y,w,1.8,"shade");fill(g,x+w-1.5,y,1.5,h,"shade"); // reveal: a thin shadow under the lintel and down one side
+  if(top==="arch")el("path",{d:`M${x-1} ${y+.5}Q${x+w/2} ${y-4} ${x+w+1} ${y+.5}`,class:"m"},g);
+  else ln(g,x-1.2,y-1.4,x+w+1.2,y-1.4,"h");
+  if(blind){const d=h*blind;fill(g,x,y,w,d,"paper");ln(g,x,y+d,x+w,y+d,"f")}
+  rc(g,x,y,w,h,"m");ln(g,x,y+h*.5,x+w,y+h*.5,"f");ln(g,x-1.4,y+h+1,x+w+1.4,y+h+1,"m")}
+function uppers(g,x,w,floors,style,top){
+  for(let fl=0;fl<floors;fl++){const fy=B-GF-UF*(fl+1);
+    if(style==="bay"&&fl===0){ // a classic Toronto bay: small roof cap, three panes split by corner posts, sill and corbel below
+      const bw=w*.6,bx=x+(w-bw)/2,t=fy+8,b=fy+29;
+      const cap=[[bx-2,t],[bx+3,t-4.5],[bx+bw-3,t-4.5],[bx+bw+2,t]];poly(g,cap);pl(g,cap,"m",true);
+      box(g,bx,t,bw,b-t,"m");const sw=bw*.2,c1=bx+sw,c2=bx+bw-sw;
+      fill(g,c2,t,bx+bw-c2,b-t,"shade");fill(g,bx,t,bw,1.6,"shade");
+      [[bx+1.6,sw-3.2],[c1+1.6,c2-c1-3.2],[c2+1.6,sw-3.2]].forEach(([px,pw],i)=>{fill(g,px,t+2,pw,b-t-4,i===2?"shade":"glass");rc(g,px,t+2,pw,b-t-4,"f");ln(g,px,t+(b-t)/2,px+pw,t+(b-t)/2,"xf")});
+      ln(g,c1,t,c1,b,"m");ln(g,c2,t,c2,b,"m");
+      ln(g,bx-1.5,b+.6,bx+bw+1.5,b+.6,"h");const cb=[[bx+.5,b+1.2],[bx+bw-.5,b+1.2],[bx+bw-4,b+5],[bx+4,b+5]];poly(g,cb,"shade");pl(g,cb,"m",true);continue}
+    const n=Math.max(2,Math.round(w/26)),ww=Math.min(11,w/(n*2.1)),gap=(w-n*ww)/(n+1);
+    for(let i=0;i<n;i++)sash(g,x+gap+i*(ww+gap),fy+8,ww,19,top,(fl===0&&i===n-1)?.35:0)}}
+
+function fireEscape(g,x,w,floors){ // platforms with railings under each upper window row, stairs between, a drop ladder at the bottom
+  const plats=[];for(let fl=0;fl<floors;fl++){const py=B-GF-UF*(fl+1)+29;plats.push(py);
+    ln(g,x+3,py,x+w-3,py,"h");ln(g,x+3,py-8,x+w-3,py-8,"m");ln(g,x+3,py,x+3,py-8,"m");ln(g,x+w-3,py,x+w-3,py-8,"m");for(let k=x+6;k<x+w-4;k+=3)ln(g,k,py,k,py-8,"xf")}
+  for(let i=1;i<plats.length;i++){const a=[x+w*.28,plats[i]],b=[x+w*.68,plats[i-1]];ln(g,a[0],a[1],b[0],b[1],"m");ln(g,a[0],a[1]-3,b[0],b[1]-3,"f");
+    for(let t=.12;t<1;t+=.14)ln(g,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-3,"xf")}
+  const lx=x+w*.7,ly=plats[0];ln(g,lx,ly,lx,ly+11,"f");ln(g,lx+4,ly,lx+4,ly+11,"f");for(let k=ly+2.5;k<ly+11;k+=2.6)ln(g,lx,k,lx+4,k,"xf")}
+function juliet(g,x,w,floors){ // a small balcony rail across the top floor windows
+  const py=B-GF-UF*floors+28,bx=x+w*.18,bw=w*.64;ln(g,bx-1.5,py,bx+bw+1.5,py,"h");ln(g,bx,py-6,bx+bw,py-6,"m");ln(g,bx,py,bx,py-6,"m");ln(g,bx+bw,py,bx+bw,py-6,"m");for(let k=bx+3;k<bx+bw-1;k+=3)ln(g,k,py,k,py-6,"xf")}
+
+function texture(g,x,w,top,bot,kind){ // facade textures, used on a few buildings only
+  const svg=g.ownerSVGElement;let defs=svg.querySelector("defs");if(!defs)defs=el("defs",{},svg);
+  if(!svg.querySelector("#bricks")){const bp=el("pattern",{id:"bricks",width:12,height:6,patternUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 .25H12M0 3.25H12M3 .25V3.25M9 3.25V6.25",class:"bricks"},bp)}
+  if(kind==="brick")el("rect",{x:x+1,y:top,width:w-2,height:bot-top,fill:"url(#bricks)"},g);
+  else if(kind==="siding"){for(let y=top+3;y<bot;y+=3.2)el("line",{x1:x+1,y1:y,x2:x+w-1,y2:y,class:"bricks"},g)}
+  else if(kind==="quoins"){for(let y=top,i=0;y<bot-3;y+=5,i++){const qw=i%2?4:6.5;el("rect",{x:x+1,y,width:qw,height:4.2,class:"quoin"},g);el("rect",{x:x+w-1-qw,y,width:qw,height:4.2,class:"quoin"},g)}}}
+function vines(g,x,w,top){ // ivy: one main stem, a few side shoots, a runner under the cornice with hanging tendrils, heart-shaped leaves
+  const leaf=(lx,ly,sz,ang)=>{const d=`M0 0 C${-sz*.95} ${-sz*.45} ${-sz*.7} ${-sz*1.35} 0 ${-sz*.9} C${sz*.7} ${-sz*1.35} ${sz*.95} ${-sz*.45} 0 0 Z`;
+    el("path",{d,transform:`translate(${f2(lx)} ${f2(ly)}) rotate(${f2(ang)})`,class:"leafv"},g)};
+  const along=(p0,p1,p2,p3,n,sz0,sz1)=>{for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t;
+    const px=u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],py=u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1];
+    const sz=sz0+(sz1-sz0)*t,side=i%2?1:-1;leaf(px,py,sz,side*(50+R()*35)+j(10));if(sz>2&&R()<.5)leaf(px+side*.8,py+1,sz*.75,side*(95+R()*30))}};
+  const curve=(p0,p1,p2,p3)=>el("path",{d:`M${p0[0]} ${p0[1]} C${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]} ${p3[0]} ${p3[1]}`,class:"vine"},g);
+  // rooted in a planter by the door, it climbs the right-hand corner and just starts to creep under the cornice
+  const px=x+w-4;box(g,px-2.6,B-4.5,5.6,4.5,"m");ln(g,px-2.2,B-3.6,px+2.6,B-3.6,"xf");
+  const base=[px,B-4.4],c1=[px-3,B-40],c2=[px+2.4,top+42],tip=[px-1,top+8];
+  curve(base,c1,c2,tip);along(base,c1,c2,tip,18,2.8,1.6);
+  [[.22,-15,-6],[.35,-4,-3],[.46,-12,-7],[.6,-3.5,-4],[.66,-17,-4],[.82,-4,-2]].forEach(([t,dx,dy])=>{const u=1-t,sx=u*u*u*base[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*tip[0],sy=u*u*u*base[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*tip[1];
+    const e=[sx+dx,sy+dy];curve([sx,sy],[sx+dx*.4,sy],[sx+dx*.8,sy+dy*.3],e);along([sx,sy],[sx+dx*.4,sy],[sx+dx*.8,sy+dy*.3],e,Math.max(2,Math.round(-dx/3)),2.1,1.3)});
+  const r0=tip,r1=[px-6,top+6],r2=[px-11,top+8.5],r3=[px-16,top+7];curve(r0,r1,r2,r3);along(r0,r1,r2,r3,5,1.9,1.3);
+  const hx=px-11,hy=top+8;curve([hx,hy],[hx+1,hy+3],[hx-1,hy+5],[hx,hy+7]);along([hx,hy],[hx+1,hy+3],[hx-1,hy+5],[hx,hy+7],2,1.5,1.2)}
+
+/* ---- building shell ---- */
+function building(g,o){
+  const {x,w}=o,floors=o.floors??2,h=o.h??(GF+floors*UF+(o.top==="mansard"?0:8)),ty=B-h,st=o.top==="stepped"?8:0;
+  const wt=o.top==="mansard"?B-GF-UF*(floors-1):ty; // walls stop where a mansard roof begins
+  fill(g,x+.9,wt-st,w-1.8,B-wt+st); // inset so it never covers the neighbour's wall line
+  ln(g,x,B,x,wt,"m");ln(g,x+w,B,x+w,wt,"m");
+  if(o.texture)texture(g,x,w,(o.top==="mansard"?wt:ty)+6,B-GF,o.texture);
+  if(o.top==="cornice"){const oL=o.flushL?0:2,oR=o.flushR?0:2;fill(g,x+.9,ty+.5,w-1.8,3,"shade");ln(g,x-oL,ty,x+w+oR,ty,"h");ln(g,x-oL/2,ty+3.5,x+w+oR/2,ty+3.5,"f")}
+  else if(o.top==="stepped"){fill(g,x+.9,ty,w-1.8,3,"shade");pl(g,[[x,ty],[x+w*.3,ty],[x+w*.3,ty-4],[x+w*.42,ty-8],[x+w*.58,ty-8],[x+w*.7,ty-4],[x+w*.7,ty],[x+w,ty]],"h");ln(g,x,ty+3,x+w,ty+3,"f")}
+  else if(o.top==="mansard"){const my=B-GF-UF*(floors-1),pts=[[x,my],[x+5,my-UF+4],[x+w-5,my-UF+4],[x+w,my]];poly(g,pts);pl(g,pts,"h");ln(g,x+5,my-UF+4,x+w-5,my-UF+4,"h");
+    const n=Math.max(1,Math.round(w/34));for(let i=0;i<n;i++){const dx=x+(w/(n+1))*(i+1)-5;poly(g,[[dx-1,my],[dx-1,my-UF+13],[dx+5,my-UF+8],[dx+11,my-UF+13],[dx+11,my]]);pl(g,[[dx-1,my],[dx-1,my-UF+13],[dx+5,my-UF+8],[dx+11,my-UF+13],[dx+11,my]],"m");sash(g,dx+1.5,my-UF+15,7,13,"arch")}}
+  else ln(g,x-1,ty,x+w+1,ty,"h");
+  if(o.roof==="ac"){box(g,x+w*.62,ty-st-7,11,7,"m")}
+  if(o.roof==="chimney"){box(g,x+w*.2,ty-st-11,6,11,"m");ln(g,x+w*.2-1,ty-st-11,x+w*.2+7,ty-st-11,"h")}
+  const uf=o.top==="mansard"?floors-1:floors;
+  if(uf>0)uppers(g,x,w,uf,o.win,o.arch?"arch":"flat");
+  if(o.fire&&uf>0)fireEscape(g,x,w,uf);
+  if(o.juliet&&uf>0)juliet(g,x,w,uf);
+  if(o.vines)vines(g,x,w,ty);
+  ln(g,x,B-GF,x+w,B-GF,"m");
+  if(o.home)home(g,o);else shopfront(g,o)}
+
+/* homes: storefronts converted to houses, no signs */
+function home(g,o){const {x,w}=o,sy=B-GF,left=o.door==="left";
+  const dr=o.doorR||20,dx=left?x+7:x+w-dr,wx=left?x+26:x+7,ww=w-33-(left?0:dr-20);
+  fill(g,dx,B-30,13,30,"glass");fill(g,dx,B-30,1.8,30,"shade");pl(g,[[dx,B],[dx,B-30],[dx+13,B-30],[dx+13,B]],"m");rc(g,dx+2,B-27,9,5,"f");rc(g,dx+2,B-20,9,18,"f");el("circle",{cx:dx+10.2,cy:B-11,r:.7,class:"ink"},g);
+  const n=ww>34?2:1,pw=(ww-(n-1)*4)/n;for(let i=0;i<n;i++)sash(g,wx+i*(pw+4),sy+13,pw,24,o.arch?"arch":"flat",i===0&&o.blind?.3:0)}
+
+function shopfront(g,o){
+  const {x,w}=o,sy=B-GF;
+  fill(g,x+4,sy+12,w-8,1.4,"shade");box(g,x+3,sy+2,w-6,10,"m");
+  if(o.logo){o.logo(g,x,sy)}else if(o.name)txt(g,x+w/2,sy+9.1,o.name,o.nameCls);
+  const side=o.sideDoor!==false&&w>60, dw=11, doorX=side?x+w-dw-14:x+w-dw-5;
+  const wx=x+5,ww=doorX-wx-4,wy=sy+15,wh=B-6-wy;
+  box(g,wx,wy,ww,wh,"m","glass");ln(g,wx,wy+6,wx+ww,wy+6,"f");
+  fill(g,doorX,B-25,dw,25,"glass");pl(g,[[doorX,B],[doorX,B-25],[doorX+dw,B-25],[doorX+dw,B]],"m");fill(g,doorX+.4,B-24.6,1.6,24.6,"shade");rc(g,doorX+2,B-22,dw-4,12,"f");el("circle",{cx:doorX+dw-2.2,cy:B-11,r:.7,class:"ink"},g);
+  if(side){pl(g,[[x+w-11,B],[x+w-11,B-24],[x+w-3,B-24],[x+w-3,B]],"m");txt(g,x+w-7,B-26.5,o.num||"","sm")}
+  if(o.awning){const ay=sy+13,aw=ww+4,pts=[[wx-2,ay],[wx-2+aw,ay],[wx+aw+1,ay+8],[wx-5,ay+8]];poly(g,pts);pl(g,[[wx-2,ay],[wx-5,ay+8],[wx+aw+1,ay+8],[wx-2+aw,ay]],"m");
+    for(let k=wx+2;k<wx+aw-3;k+=5)ln(g,k,ay+.6,k-1.2,ay+7.6,o.awning==="blue"?"pop":"xf")}
+  if(o.inWin)o.inWin(g,wx,wy+6,ww,wh-6)}
+
+/* ---- a boxy SUV seen from the front, for the garage bay ---- */
+function suvFront(g,cx,by){
+  fill(g,cx-11,by-6,4,6,"ink");fill(g,cx+7,by-6,4,6,"ink");
+  const cab=[[cx-10,by-15],[cx-8.6,by-23],[cx+8.6,by-23],[cx+10,by-15]];poly(g,cab,"glass");pl(g,cab,"m",true);
+  ln(g,cx-9.6,by-24.6,cx+9.6,by-24.6,"m");ln(g,cx-7,by-24.6,cx-7,by-23,"f");ln(g,cx+7,by-24.6,cx+7,by-23,"f");
+  fill(g,cx-12,by-15,24,10,"blue");rc(g,cx-12,by-15,24,10,"m");
+  box(g,cx-5.5,by-13.6,11,4.6,"f");for(let k=1;k<4;k++)ln(g,cx-5.5,by-13.6+k*1.15,cx+5.5,by-13.6+k*1.15,"xf");
+  box(g,cx-11,by-13.6,4.4,3,"f");box(g,cx+6.6,by-13.6,4.4,3,"f");
+  box(g,cx-12.6,by-6.4,25.2,2.6,"m");box(g,cx-2.8,by-6,5.6,1.8,"xf");
+  box(g,cx-14,by-17.4,2.4,2.4,"m");box(g,cx+11.6,by-17.4,2.4,2.4,"m")}
+
+/* ---- loop helper ---- */
+function twice(id,seed,draw){const svg=document.getElementById(id);svg.setAttribute("viewBox",`0 ${-HEAD} ${W*2} ${H+HEAD}`);svg.setAttribute("width",W*2);svg.setAttribute("height",H+HEAD);
+  for(let i=0;i<2;i++){R=rng(seed);draw(el("g",{transform:`translate(${i*W},0)`},svg))}}
+
+/* ---- far: a few clouds ---- */
+twice("far",21,g=>{
+  // a faint distant skyline: soft filled silhouettes with no outlines, so they read as haze, not stray lines
+  [[60,[[0,14,46],[16,10,62],[28,16,38]]],[330,[[0,12,52],[14,18,70],[34,10,44]]],[620,[[0,16,40],[18,12,58]]],[770,[[0,14,50],[16,12,64]]],[856,[[0,12,58],[14,18,44],[34,12,70]]],
+   [1000,[[0,14,56],[16,10,74],[28,14,48],[44,12,36]]],[1190,[[0,18,64],[20,12,50],[34,14,80],[50,10,42]]],[1440,[[0,14,48],[16,16,66]]]].forEach(([bx,ts])=>
+    ts.forEach(([dx,w,h])=>{el("rect",{x:bx+dx,y:B-h-40,width:w,height:h+40,class:"haze"},g);if(h>60)el("rect",{x:bx+dx+w/2-.5,y:B-h-48,width:1,height:8,class:"haze"},g)}));
+  // three quiet clouds: one smooth outline each, flat underneath
+  [[970,44,44],[420,30,32],[1240,38,46]].forEach(([x,y,w])=>{const hgt=w*.26;
+    const d=`M${x} ${y} C${x-4} ${y} ${x-3} ${y-hgt*.55} ${x+w*.22} ${y-hgt*.5} C${x+w*.26} ${y-hgt*1.05} ${x+w*.58} ${y-hgt*1.1} ${x+w*.64} ${y-hgt*.55} C${x+w*.86} ${y-hgt*.7} ${x+w+4} ${y-hgt*.15} ${x+w} ${y} Z`;
+    el("path",{d,class:"paper"},g);el("path",{d,class:"far"},g)});
+});
+
+/* ---- mid: one block. Shops are only for things Evan is into; everything else is a home ---- */
+twice("mid",7,g=>{
+  // the CN Tower lives in this layer, behind the buildings, so it always stays above the garage
+  const cx=FOCUS;
+  const PY=42,SY=2,TOP=-46; // main pod bottom, SkyPod, antenna tip (the band has 50 units of headroom above y=0)
+  poly(g,[[cx-6.5,B],[cx-2.2,PY],[cx+2.2,PY],[cx+6.5,B]]);ln(g,cx-6.5,B,cx-2.2,PY,"far");ln(g,cx+6.5,B,cx+2.2,PY,"far");ln(g,cx,B,cx,PY,"far");
+  fill(g,cx-9,PY-10,18,10);el("path",{d:`M${cx-9} ${PY-6} Q${cx} ${PY-14} ${cx+9} ${PY-6} L${cx+7} ${PY} L${cx-7} ${PY} Z`,class:"far"},g);ln(g,cx-8,PY-4,cx+8,PY-4,"far");
+  ln(g,cx-1.5,PY-10,cx-1,SY+3,"far");ln(g,cx+1.5,PY-10,cx+1,SY+3,"far");rc(g,cx-3,SY-1,6,4,"far");ln(g,cx,SY-1,cx,TOP,"far");
+  building(g,{x:0,w:76,floors:2,top:"cornice",win:"bay",home:true,door:"right",roof:"chimney"});
+  building(g,{x:76,w:68,floors:1,top:"stepped",win:"pair",arch:true,home:true,door:"left"});
+  building(g,{x:240,w:62,floors:3,top:"mansard",win:"pair",arch:true,home:true,door:"left",blind:true}); // drawn before the theatre so the marquee can overhang it
+  // movies: a retro picture palace with a stepped deco top, a pointed blade sign, a letterboard marquee and a ticket booth
+  (function(){const x=144,w=96,h=126,ty=B-h,c=x+w/2;
+    const top=[[x,ty],[c-20,ty],[c-20,ty-4],[c-12,ty-4],[c-12,ty-9],[c+12,ty-9],[c+12,ty-4],[c+20,ty-4],[c+20,ty],[x+w,ty]];
+    poly(g,[[x+.9,B],...top.map(([px,py])=>[px+(px===x?.9:px===x+w?-.9:0),py]),[x+w-.9,B]]);pl(g,top,"h");ln(g,x,B,x,ty,"m");ln(g,x+w,B,x+w,ty,"m");
+    fill(g,x+1,ty,w-2,1.8,"shade");for(let k=-1;k<=1;k++)ln(g,c+k*5,ty-7,c+k*5,ty-1,"f");
+    for(let i=0;i<3;i++)sash(g,x+12+i*22,ty+18,12,30,"arch");
+    // blade sign: pointed top with a star, letters stacked
+    const bx=x+w-15,bt=ty+8;el("path",{d:`M${bx} ${bt+6} L${bx+5.5} ${bt} L${bx+11} ${bt+6} L${bx+11} ${bt+59} Q${bx+5.5} ${bt+62.5} ${bx} ${bt+59} Z`,class:"paper"},g);
+    el("path",{d:`M${bx} ${bt+6} L${bx+5.5} ${bt} L${bx+11} ${bt+6} L${bx+11} ${bt+59} Q${bx+5.5} ${bt+62.5} ${bx} ${bt+59} Z`,class:"m"},g);
+    el("path",{d:`M${bx+5.5} ${bt-5.4} l1 2.4 2.5 .2 -1.9 1.6 .6 2.5 -2.2 -1.4 -2.2 1.4 .6 -2.5 -1.9 -1.6 2.5 -.2 z`,class:"m"},g);ln(g,bx+5.5,bt-1,bx+5.5,bt,"f");
+    "LUMEN".split("").forEach((ch,i)=>txt(g,bx+5.5,bt+16+i*9.6,ch,""));
+    // marquee: a letterboard with a sunburst crest
+    const my=B-52,mh=15;fill(g,x-2,my+mh,w+4,2,"shade");
+    const crest=`M${c-11} ${my} A11 11 0 0 1 ${c+11} ${my} Z`;el("path",{d:crest,class:"paper"},g);el("path",{d:crest,class:"m"},g);
+    for(let k=1;k<6;k++){const t=Math.PI*k/6;ln(g,c-Math.cos(t)*3,my-Math.sin(t)*3,c-Math.cos(t)*9.4,my-Math.sin(t)*9.4,"f")}el("path",{d:`M${c-3} ${my} A3 3 0 0 1 ${c+3} ${my}`,class:"f"},g);
+    const mk=[[x-4,my],[x+w+4,my],[x+w+1,my+mh],[x-1,my+mh]];poly(g,mk);pl(g,mk,"h",true);
+    ln(g,x-1.5,my+2.4,x+w+1.5,my+2.4,"f");ln(g,x-.5,my+mh-2.4,x+w+.5,my+mh-2.4,"f");
+    txt(g,c,my+7.4,"NOW SHOWING","sm");txt(g,c,my+11.8,"DOUBLE FEATURE \u00b7 7:30","sm");
+    // ticket booth in the middle, glass doors either side, poster cases at the ends
+    const kx=c-7,kt=B-22;el("path",{d:`M${kx} ${B} L${kx} ${kt+7} A7 7 0 0 1 ${kx+14} ${kt+7} L${kx+14} ${B} Z`,class:"paper"},g);el("path",{d:`M${kx} ${B} L${kx} ${kt+7} A7 7 0 0 1 ${kx+14} ${kt+7} L${kx+14} ${B} Z`,class:"m"},g);
+    el("path",{d:`M${kx+3} ${B-8} L${kx+3} ${kt+8} A4 4 0 0 1 ${kx+11} ${kt+8} L${kx+11} ${B-8} Z`,class:"glass"},g);el("path",{d:`M${kx+3} ${B-8} L${kx+3} ${kt+8} A4 4 0 0 1 ${kx+11} ${kt+8} L${kx+11} ${B-8} Z`,class:"f"},g);
+    ln(g,kx+1.5,B-8,kx+12.5,B-8,"m");
+    [x+22,c+12].forEach(dx=>{fill(g,dx,B-24,14,24,"glass");pl(g,[[dx,B],[dx,B-24],[dx+14,B-24],[dx+14,B]],"m");ln(g,dx+7,B-24,dx+7,B,"f")});
+    const poster=(px,kind)=>{box(g,px,B-30,11,18,"m");const py=B-30;
+      if(kind==="moon"){el("path",{d:`M${px+6.8} ${py+3} a3 3 0 1 0 1.6 5.2 a2.4 2.4 0 1 1 -1.6 -5.2 z`,class:"m"},g);[[3,4],[2.4,8]].forEach(([sx,sy])=>el("circle",{cx:px+sx,cy:py+sy,r:.4,class:"ink"},g));
+        el("path",{d:`M${px+1} ${py+12} q2.5 -2.4 5 -.6 q2 -1.4 4 .2`,class:"f"},g)}
+      else{el("path",{d:`M${px+3} ${py+12} L${px+3.6} ${py+8.6} Q${px+5.5} ${py+7.4} ${px+7.4} ${py+8.6} L${px+8} ${py+12} Z`,class:"ink"},g);el("circle",{cx:px+5.5,cy:py+6.2,r:1.5,class:"ink"},g);
+        el("path",{d:`M${px+2.6} ${py+5.2} L${px+8.4} ${py+5.2} M${px+3.8} ${py+5.2} L${px+4.2} ${py+3.2} L${px+6.8} ${py+3.2} L${px+7.2} ${py+5.2}`,class:"m"},g)}
+      ln(g,px+2.5,py+15,px+8.5,py+15,"f")};
+    poster(x+5,"moon");poster(x+w-16,"noir")})();
+  // laneway wall with pasted-up posters, one for each passion: graphic design, cinematography, photography
+  (function(){const x=302,wt=B-38,py=B-31,ph=17;
+    // a short, pale brick laneway wall so the posters are pasted onto something
+    el("rect",{x:x+1,y:wt,width:28,height:B-wt,class:"wall"},g);el("rect",{x:x+1,y:wt,width:28,height:B-wt,fill:"url(#bricks)"},g);
+    box(g,x,wt-2.2,30,2.2,"far");
+    const tape=(tx,ty)=>el("rect",{x:tx-1.6,y:ty-.8,width:3.2,height:1.6,class:"glass",transform:`rotate(-18 ${tx} ${ty})`},g);
+    // film: a clapperboard
+    const a=x+3;box(g,a,py,11,ph,"m");tape(a+5.5,py);
+    // a bold clapperboard, snapping shut: "action"
+    fill(g,a+2,py+8,7,6.2,"ink");fill(g,a+2,py+8,7,1.5,"paper");for(let k=0;k<3;k++)el("path",{d:`M${a+2.6+k*2.3} ${py+8} l1.2 0 l-.8 1.5 l-1.2 0 z`,class:"ink"},g);
+    el("path",{d:`M${a+2} ${py+7.4} L${a+8.4} ${py+4.4} L${a+9} ${py+5.8} L${a+2.6} ${py+8.6} Z`,class:"ink"},g);
+    [[3.6,6.6],[5.6,5.7],[7.4,4.9]].forEach(([dx,dy])=>ln(g,a+dx,py+dy+.1,a+dx+.6,py+dy+1.4,"pnt"));
+    el("circle",{cx:a+2.3,cy:py+8,r:.6,class:"paper"},g);
+    // graphic design: a pen-tool nib drawing a curve between two anchors
+    const c=x+16,nx=c+5.5,ny=py+2.6;box(g,c,py,11,ph,"m");tape(c+5.5,py);
+    fill(g,nx-2,ny,4,1.4,"ink");el("path",{d:`M${nx-2.8} ${ny+1.8} L${nx+2.8} ${ny+1.8} L${nx+2.8} ${ny+4.6} L${nx} ${ny+9} L${nx-2.8} ${ny+4.6} Z`,class:"ink"},g);
+    ln(g,nx,ny+5,nx,ny+8.8,"pnt");el("circle",{cx:nx,cy:ny+4.8,r:.65,class:"paper"},g);
+    el("path",{d:`M${c+2.1} ${py+14.4} Q${c+5.5} ${py+10.6} ${c+8.9} ${py+14.4}`,class:"f"},g);[c+2.1,c+8.9].forEach(qx=>{fill(g,qx-.8,py+13.6,1.6,1.6,"paper");rc(g,qx-.8,py+13.6,1.6,1.6,"f")})})();
+  // art: three framed works hung on one rail
+  building(g,{x:332,w:88,floors:2,top:"cornice",win:"pair",texture:"quoins",name:"NORTH WALL GALLERY",num:"774",roof:"ac",
+    inWin:(g,x,y,w,h)=>{const fy=y+2.5,fl=y+h-.5;ln(g,x+2,fl,x+w-2,fl,"f");
+      // a big abstract canvas: blocks and a circle
+      box(g,x+4,fy,18,13,"m");fill(g,x+5.2,fy+1.2,6,6.4,"blue");ln(g,x+12.6,fy,x+12.6,fy+13,"f");ln(g,x+4,fy+8,x+22,fy+8,"f");el("circle",{cx:x+17.4,cy:fy+4.2,r:2.4,class:"f"},g);el("path",{d:`M${x+13.6} ${fy+12} q2.4 -3 4.6 -1 q1.6 1.4 3 -.6`,class:"f"},g);
+      // a looping sculpture on a plinth
+      const sx=x+30;box(g,sx-4,fl-7,8,7,"m");el("path",{d:`M${sx-3} ${fl-7} Q${sx-4.6} ${fl-15} ${sx} ${fl-16} Q${sx+4.4} ${fl-15.4} ${sx+2.4} ${fl-11} Q${sx+1} ${fl-8.4} ${sx-1} ${fl-10.4} Q${sx-2} ${fl-12.6} ${sx+.4} ${fl-13} M${sx+1.2} ${fl-7} L${sx+.2} ${fl-9.6}`,class:"m"},g);
+      // a small portrait
+      box(g,x+38,fy+1,9,11,"m");el("circle",{cx:x+42.5,cy:fy+5,r:1.7,class:"f"},g);el("path",{d:`M${x+39.6} ${fy+11.4} Q${x+42.5} ${fy+6.8} ${x+45.4} ${fy+11.4}`,class:"f"},g)}});
+  building(g,{x:420,w:62,floors:2,top:"cornice",win:"sash",arch:true,home:true,door:"right",fire:true,texture:"brick"});
+  // photography
+  building(g,{x:482,w:80,floors:1,top:"stepped",win:"sash",name:"QUEEN ST PHOTO",num:"808",
+    inWin:(g,x,y,w,h)=>{ // a framed poster with a camera on it, film canisters on the sill
+      const px=x+4,py=y+1,pw=19,ph=h-3;box(g,px,py,pw,ph,"m");const cx=px+pw/2,cy=py+ph*.42;
+      box(g,cx-5.5,cy-3.5,11,7,"f");box(g,cx-2,cy-5.3,4,1.8,"xf");el("circle",{cx,cy,r:2.3,class:"f"},g);el("circle",{cx,cy,r:.9,class:"blue"},g);
+      el("circle",{cx:cx+4,cy:cy-6,r:3.6,class:"flash"},g);txt(g,cx,py+ph-2.2,"35MM","sm");
+      ln(g,x+26,y+h-.5,x+w-3,y+h-.5,"f");for(let k=0;k<3;k++)box(g,x+28+k*5,y+h-6,3.6,5.5,"f")}});
+  building(g,{x:562,w:58,floors:2,top:"cornice",win:"bay",home:true,door:"left",roof:"chimney",texture:"siding"});
+  // running
+  building(g,{x:620,w:82,floors:2,top:"stepped",win:"pair",arch:true,name:"STRIDE ATHLETIC",num:"415",
+    inWin:(g,x,y,w,h)=>{ // basketball: a jersey, a high-top and a ball
+      const hi=(sx,sy,acc)=>{const d=`M${sx} ${sy} L${sx+11} ${sy} Q${sx+12.6} ${sy} ${sx+12.4} ${sy-1.4} Q${sx+12} ${sy-2.8} ${sx+9.4} ${sy-3.2} L${sx+7} ${sy-4.4} L${sx+5.8} ${sy-7.6} Q${sx+4.8} ${sy-8.4} ${sx+3.2} ${sy-8} L${sx+.8} ${sy-7.6} Q${sx} ${sy-7.4} ${sx} ${sy-6} Z`;
+        el("path",{d,class:"paper"},g);el("path",{d,class:"m"},g);ln(g,sx+.2,sy-1.3,sx+12.3,sy-1.3,acc?"pop":"f");
+        ln(g,sx+5.2,sy-6.6,sx+6.4,sy-6.1,"xf");ln(g,sx+5.8,sy-5.4,sx+7,sy-4.9,"xf");ln(g,sx+.4,sy-5,sx+4.6,sy-5.6,"xf")};
+      // a jersey on a hanger, one high-top on a plinth, the ball on the floor
+      const jx=x+8.5,jy=y+3.5;el("path",{d:`M${jx} ${jy-1} L${jx} ${y+1.2} Q${jx} ${y-.7} ${jx+1.3} ${y-.7} Q${jx+2.5} ${y-.6} ${jx+2.4} ${y+.9}`,class:"m"},g);el("path",{d:`M${jx-4.4} ${jy+1.6} Q${jx-2} ${jy-1.3} ${jx} ${jy-1} Q${jx+2} ${jy-1.3} ${jx+4.4} ${jy+1.6}`,class:"m"},g);
+      const jd=`M${jx-2.4} ${jy} L${jx-1.2} ${jy} Q${jx} ${jy+2} ${jx+1.2} ${jy} L${jx+2.4} ${jy} Q${jx+2.8} ${jy+3.4} ${jx+4.6} ${jy+3.8} L${jx+4.6} ${jy+12.5} L${jx-4.6} ${jy+12.5} L${jx-4.6} ${jy+3.8} Q${jx-2.8} ${jy+3.4} ${jx-2.4} ${jy} Z`;
+      el("path",{d:jd,class:"paper"},g);el("path",{d:jd,class:"m"},g);txt(g,jx,jy+9.4,"23","b");
+      ln(g,x+2,y+h-.5,x+w-2,y+h-.5,"f");box(g,x+w/2-7.5,y+h-5,15,4.5,"m");hi(x+w/2-6.3,y+h-5.3,true);
+      const bx=x+w-8.5,by=y+h-4.9,r=4.3;el("circle",{cx:bx,cy:by,r,class:"paper"},g);el("circle",{cx:bx,cy:by,r,class:"m"},g);
+      ln(g,bx-r,by,bx+r,by,"f");ln(g,bx,by-r,bx,by+r,"f");el("path",{d:`M${bx-r*.72} ${by-r*.7} Q${bx-r*.2} ${by} ${bx-r*.72} ${by+r*.7}`,class:"f"},g);el("path",{d:`M${bx+r*.72} ${by-r*.7} Q${bx+r*.2} ${by} ${bx+r*.72} ${by+r*.7}`,class:"f"},g)}});
+  // reading
+  building(g,{x:702,w:58,floors:3,top:"mansard",win:"sash",name:"FOLIO BOOKS",num:"229",
+    inWin:(g,x,y,w,h)=>{const yb=y+h-1;ln(g,x+1.5,yb,x+w-1.5,yb,"f");
+      // a stack lying flat, an open book on a stand, two upright with a bookend
+      box(g,x+2,yb-2,9,2,"f");box(g,x+2.6,yb-4,8,2,"pop");box(g,x+1.8,yb-6,9.4,2,"f");
+      const o=x+w*.5-15;ln(g,o+15,yb-6,o+13,yb,"f");ln(g,o+15,yb-6,o+17,yb,"f");
+      const ob=`M${o+11} ${yb-9} Q${o+13} ${yb-10.6} ${o+15} ${yb-9.6} Q${o+17} ${yb-10.6} ${o+19} ${yb-9} L${o+19} ${yb-5.6} Q${o+17} ${yb-7.2} ${o+15} ${yb-6.2} Q${o+13} ${yb-7.2} ${o+11} ${yb-5.6} Z`;
+      el("path",{d:ob,class:"paper"},g);el("path",{d:ob,class:"m"},g);ln(g,o+15,yb-9.6,o+15,yb-6.2,"f");
+      const u=x+w-10;box(g,u,yb-9,2.4,9,"f");box(g,u+2.6,yb-7.6,2.4,7.6,"f");pl(g,[[u+5.4,yb-5],[u+5.4,yb],[u+6.6,yb]],"m")}});
+  // cars: the E92 from behind in the open bay, right under the CN Tower
+  (function(){const x=760,w=140,h=56,ty=B-h;fill(g,x+.9,ty,w-1.8,h);ln(g,x,B,x,ty,"m");ln(g,x+w,B,x+w,ty,"m");ln(g,x-1,ty,x+w+1,ty,"h");
+    box(g,x+8,ty+4,w-16,9,"m");txt(g,x+w/2,ty+10.4,"WESTSIDE AUTO SERVICE","");
+    rc(g,x+8,B-38,54,38,"m");for(let k=1;k<8;k++)ln(g,x+8,B-38+k*4.75,x+62,B-38+k*4.75,"xf");
+    box(g,x+68,B-38,54,38,"m","glass");
+    // inside the bay: hanging lamp, pegboard of tools, a shelf of cans, a spare tyre, lift posts
+        rc(g,x+71,B-34,15,10,"xf");ln(g,x+73.5,B-32,x+73.5,B-26,"f");el("circle",{cx:x+73.5,cy:B-32.6,r:.9,class:"f"},g);
+    ln(g,x+77,B-32.5,x+77,B-27,"f");ln(g,x+75.8,B-32.5,x+78.2,B-32.5,"f");ln(g,x+80.5,B-32,x+80.5,B-27.5,"f");rc(g,x+79.6,B-27.5,1.8,1.6,"f");ln(g,x+83.5,B-32,x+83.5,B-26.5,"f");
+    ln(g,x+105,B-27,x+119,B-27,"f");box(g,x+106.5,B-31,3,4,"f");box(g,x+111,B-30,2.6,3,"f");box(g,x+115,B-31.5,3,4.5,"f");
+    ln(g,x+95,B-38,x+95,B-33,"xf");pl(g,[[x+92,B-31],[x+93.2,B-33],[x+96.8,B-33],[x+98,B-31]],"f",true);
+    suvFront(g,x+95,B-.5);
+    // a spare tyre leaning against the wall, clear of the bay and the lot
+    [[x+131,5.8]].forEach(([tx,r])=>{el("circle",{cx:tx,cy:B-r,r,class:"paper"},g);el("circle",{cx:tx,cy:B-r,r,class:"m"},g);el("circle",{cx:tx,cy:B-r,r:r*.5,class:"f"},g);el("circle",{cx:tx,cy:B-r,r:.8,class:"ink"},g);
+      for(let a=0;a<12;a++){const t=a/12*6.283;ln(g,tx+Math.cos(t)*r*.78,B-r+Math.sin(t)*r*.78,tx+Math.cos(t)*r*.96,B-r+Math.sin(t)*r*.96,"xf")}})})();
+  // a faint set-back building behind the lot, in the same haze as the distant skyline
+  (function(){const x=903,w=34,t=B-66;el("rect",{x,y:t,width:w,height:B-t,class:"haze"},g);for(let r=0;r<4;r++)for(let c=0;c<3;c++)el("rect",{x:x+5+c*9.5,y:t+7+r*11,width:4.5,height:5.5,class:"haze-win"},g)})();
+  // parking lot
+  (function(){const x=900,w=40;ln(g,x,B-12,x+w,B-12,"f");ln(g,x,B,x,B-13,"m");ln(g,x+w,B,x+w,B-13,"m");for(let k=x+4;k<x+w;k+=4)ln(g,k,B,k,B-12,"xf")})();
+  // music: record in the logo, a guitar and a crate of records in the window
+  building(g,{x:940,w:70,floors:1,top:"stepped",win:"pair",arch:true,sideDoor:false,
+    logo:(g,x,sy)=>{const v=el("g",{class:"spin"},g);el("circle",{cx:x+13,cy:sy+7,r:3.6,class:"ink"},v);el("circle",{cx:x+13,cy:sy+7,r:1.3,class:"blue"},v);el("circle",{cx:x+13,cy:sy+7,r:.35,class:"paper"},v);txt(g,x+19,sy+9.1,"SECOND SPIN","","start")},
+    inWin:(g,x,y,w,h)=>{const gx=x+12,gy=y+h-2;
+      el("path",{d:`M${gx} ${gy} c-5 0 -6 -4 -3.6 -6.4 c-1.4 -2 -.4 -4.6 2.2 -4.6 l2.8 0 c2.6 0 3.6 2.6 2.2 4.6 c2.4 2.4 1.4 6.4 -3.6 6.4 z`,class:"m"},g);
+      el("circle",{cx:gx,cy:gy-6,r:1.1,class:"f"},g);ln(g,gx,gy-11,gx,gy-21,"m");box(g,gx-1.3,gy-24,2.6,3,"f");
+      box(g,x+24,y+h-8,18,8,"m");for(let k=0;k<5;k++)ln(g,x+27+k*3,y+h-8,x+27+k*3,y+h-13,"f")}});
+  // newer infill, flowers on the ground floor
+  (function(){const x=1010,w=94,h=150,ty=B-h;fill(g,x+.9,ty,w-1.8,h);ln(g,x,B,x,ty,"m");ln(g,x+w,B,x+w,ty,"m");ln(g,x-1,ty,x+w+1,ty,"h");
+    for(let fl=0;fl<3;fl++){const fy=B-GF-(fl+1)*34;ln(g,x,fy+34,x+w,fy+34,"f");
+      for(let i=0;i<3;i++){const wx=x+6+i*29;box(g,wx,fy+5,24,24,"m","glass");ln(g,wx+12,fy+5,wx+12,fy+29,"f");
+        if((i+fl)%2===0){ln(g,wx-1,fy+21,wx+25,fy+21,"m");ln(g,wx-1,fy+29,wx+25,fy+29,"m");for(let k=wx+3;k<wx+24;k+=3)ln(g,k,fy+21,k,fy+29,"xf")}}}
+    ln(g,x,B-GF,x+w,B-GF,"m");
+    shopfront(g,{x,w,name:"SYDNEY'S FLOWERS",num:"1011",inWin:(g,x,y,w,h)=>{const gy=y+h-.5;ln(g,x+2,gy,x+w-2,gy,"f");
+      const bucket=bx=>{pl(g,[[bx,gy-6],[bx+9,gy-6],[bx+8,gy],[bx+1,gy]],"m",true);ln(g,bx-.4,gy-6,bx+9.4,gy-6,"m")};
+      const leaf=(x0,y0,x1,y1,b)=>{const mx=(x0+x1)/2,my=(y0+y1)/2,dx=y1-y0,dy=x0-x1,k=b/Math.hypot(dx,dy);el("path",{d:`M${x0} ${y0} Q${mx+dx*k} ${my+dy*k} ${x1} ${y1} Q${mx-dx*k} ${my-dy*k} ${x0} ${y0} Z`,class:"paper"},g);el("path",{d:`M${x0} ${y0} Q${mx+dx*k} ${my+dy*k} ${x1} ${y1} Q${mx-dx*k} ${my-dy*k} ${x0} ${y0} Z`,class:"f"},g)};
+      // tulips: curved stems, a long leaf, cupped two-petal heads
+      leaf(x+8,gy-6,x+5.2,gy-14,1.2);
+      [[-1.6,11],[0,13.5],[1.7,10.5]].forEach(([o,t])=>{const sx=x+9.5+o*.5,tx=x+9.5+o*1.7,ty=gy-6-t;el("path",{d:`M${sx} ${gy-6} Q${sx+o*.2} ${(gy-6+ty)/2} ${tx} ${ty}`,class:"f"},g);
+        const hd=`M${tx-1.7} ${ty-3.4} Q${tx-2} ${ty+.4} ${tx} ${ty+.3} Q${tx+2} ${ty+.4} ${tx+1.7} ${ty-3.4} Q${tx+.9} ${ty-2.2} ${tx} ${ty-3.8} Q${tx-.9} ${ty-2.2} ${tx-1.7} ${ty-3.4} Z`;
+        el("path",{d:hd,class:"paper"},g);el("path",{d:hd,class:o===0?"pop":"m"},g)});bucket(x+5);
+      // daisies: rounded petals around a small centre
+      [[-1.8,9.5],[1.9,12.5]].forEach(([o,t])=>{const tx=x+23.5+o*1.5,ty=gy-6-t;el("path",{d:`M${x+23.5+o*.4} ${gy-6} Q${x+23.5+o} ${(gy-6+ty)/2} ${tx} ${ty+2}`,class:"f"},g);
+        for(let a=0;a<7;a++){const r=a/7*360;el("ellipse",{cx:tx,cy:ty-1.65,rx:.8,ry:1.45,transform:`rotate(${r} ${tx} ${ty})`,class:"paper"},g);el("ellipse",{cx:tx,cy:ty-1.65,rx:.8,ry:1.45,transform:`rotate(${r} ${tx} ${ty})`,class:"f"},g)}
+        el("circle",{cx:tx,cy:ty,r:.85,class:"ink"},g)});leaf(x+24,gy-7,x+27.8,gy-11,1);bucket(x+19);
+      // lavender: slim stems topped with little stacked buds
+      [-2,-.7,.7,2].forEach((o,i)=>{const tx=x+37.5+o*1.8,ty=gy-6-13-(i%2)*2;el("path",{d:`M${x+37.5+o*.5} ${gy-6} Q${x+37.5+o} ${gy-12} ${tx} ${ty+5}`,class:"f"},g);
+        for(let k=0;k<4;k++)el("ellipse",{cx:tx,cy:ty+k*1.5,rx:.75-k*.06,ry:.95,class:"f"},g)});bucket(x+33);
+      // a potted plant with proper leaves
+      if(w>52){const px=x+w-9;pl(g,[[px-3.5,gy-5],[px+3.5,gy-5],[px+2.6,gy],[px-2.6,gy]],"m",true);ln(g,px-3.9,gy-5,px+3.9,gy-5,"m");
+        [[-7,-5],[-4.2,-10],[0,-12.5],[4.2,-10],[7,-5]].forEach(([dx,dy])=>leaf(px,gy-5,px+dx,gy-5+dy,1.3))}}})})();
+  building(g,{x:1104,w:64,floors:2,top:"stepped",win:"pair",home:true,door:"right",doorR:25,juliet:true,vines:true});
+  // park: a full basketball court seen from the side, a hoop at each end, chain-link fence behind
+  (function(){const x=1168,w=170,svg=g.ownerSVGElement;
+    if(!svg.querySelector("#mesh")){const defs=el("defs",{},svg);const pt=el("pattern",{id:"mesh",width:4,height:4,patternUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0L4 4M4 0L0 4",class:"xf"},pt)}
+    // a quiet, greyed-out brick wall behind the court with one soft graffiti piece
+    if(!svg.querySelector("#bricks")){const defs=svg.querySelector("defs");const bp=el("pattern",{id:"bricks",width:12,height:6,patternUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 .25H12M0 3.25H12M3 .25V3.25M9 3.25V6.25",class:"bricks"},bp)}
+    const wl=x+4,wr=x+w-4,wt=B-46;el("rect",{x:wl,y:wt,width:wr-wl,height:B-wt,class:"wall"},g);el("rect",{x:wl,y:wt,width:wr-wl,height:B-wt,fill:"url(#bricks)"},g);
+    box(g,wl-1.5,wt-2.5,wr-wl+3,2.5,"far");ln(g,wl,wt,wl,B,"far");ln(g,wr,wt,wr,B,"far");
+    // painted on the wall in the same ink-line style as the rest of the street: the Straw Hat jolly roger from Evan's reference.
+    // No dark flag block; outlines are built ink-first then paper-on-top so every shape reads as one clean silhouette.
+    // just the straw hat, painted large and soft on the wall
+    const cx=x+85,cy=B-33;const jr=el("g",{class:"mural",transform:`translate(${cx} ${B-34}) scale(1.6) translate(${-cx} ${-(cy-7.2)})`},g);
+    // the straw hat: rounded crown, red band, long flat brim
+    el("path",{d:`M${cx-4.6} ${cy-6.6} Q${cx-4.8} ${cy-11} ${cx} ${cy-11.2} Q${cx+4.8} ${cy-11} ${cx+4.6} ${cy-6.6} Z`,class:"jr-hat"},jr);
+    el("rect",{x:cx-4.75,y:cy-6.7,width:9.5,height:1.9,class:"jr-band"},jr);
+    el("rect",{x:cx-8.8,y:cy-4.9,width:17.6,height:1.6,rx:.8,class:"jr-hat"},jr);
+    [[-2.4,-9.6],[-.4,-10.2],[1.8,-9.8]].forEach(([dx,dy])=>ln(jr,cx+dx,cy+dy,cx+dx+.4,cy+dy+1.1,"xf"));
+    const bx=x+72,by=B-2.6,r=2.6;el("circle",{cx:bx,cy:by,r,class:"paper"},g);el("circle",{cx:bx,cy:by,r,class:"f"},g);ln(g,bx-r,by,bx+r,by,"xf");ln(g,bx,by-r,bx,by+r,"xf");
+    const cx0=x+6,cx1=x+w-6,ft=B-20;el("rect",{x:cx0,y:ft,width:cx1-cx0,height:B-ft,fill:"url(#mesh)"},g);
+    ln(g,cx0-1,ft,cx1+1,ft,"m");const n=6;for(let i=0;i<=n;i++){const px=cx0+(cx1-cx0)*i/n;ln(g,px,B,px,ft-1,"m")}
+    const hoop=(px,dir)=>{ln(g,px,B,px,B-40,"h");ln(g,px,B-39,px+dir*7,B-39,"m");ln(g,px+dir*2.5,B-31,px+dir*7,B-38,"f");
+      box(g,dir>0?px+7:px-8.8,B-46,1.8,13,"m");const r0=px+dir*8.8,r1=px+dir*15;ln(g,r0,B-36,r1,B-36,"pop");
+      pl(g,[[r0+dir*.2,B-36],[r0+dir*1.4,B-30],[r1-dir*1.2,B-30],[r1,B-36]],"f");ln(g,r0+dir*2.2,B-36,r0+dir*2.4,B-30,"xf");ln(g,r1-dir*2.2,B-36,r1-dir*2.4,B-30,"xf")};
+    hoop(cx0+4,1);hoop(cx1-4,-1)})();
+  // cycling: a road bike in the window and a helmet on the shelf
+  building(g,{x:1338,w:72,floors:2,top:"cornice",flushR:true,win:"bay",roof:"ac",name:"LOOP CYCLES",num:"1340",
+    inWin:(g,x,y,w,h)=>{const r=Math.min(5.2,h*.32),gy=y+h-1.2-r,w1=x+3+r,w2=w1+r*2.9;
+      [w1,w2].forEach(cx=>{el("circle",{cx,cy:gy,r,class:"m"},g);el("circle",{cx,cy:gy,r:.6,class:"ink"},g)});
+      const bb=[w1+r*1.35,gy],st=[w1+r*1.05,gy-r*1.45],hd=[w2-r*.35,gy-r*1.35];
+      pl(g,[[w1,gy],bb,st,[w1,gy]],"f");pl(g,[bb,hd,[w2,gy]],"f");ln(g,st[0],st[1],hd[0],hd[1],"f");
+      ln(g,st[0]-1.6,st[1]-.8,st[0]+1.2,st[1]-.8,"m");ln(g,st[0],st[1],st[0]-.3,st[1]-.8,"f");
+      pl(g,[[hd[0],hd[1]],[hd[0]+.4,hd[1]-1.4],[hd[0]+2.2,hd[1]-1.3],[hd[0]+2.4,hd[1]]],"f");
+      const sx=w2+r+3;if(sx+6<x+w-1){ln(g,sx-1,y+h*.5,x+w-1.5,y+h*.5,"f");el("path",{d:`M${sx} ${y+h*.5} Q${sx+.4} ${y+h*.5-4.6} ${sx+3.4} ${y+h*.5-4.6} Q${sx+6.4} ${y+h*.5-4.6} ${sx+6.6} ${y+h*.5} Z`,class:"m"},g);ln(g,sx+1.6,y+h*.5-3.6,sx+5,y+h*.5-3.6,"xf")}}});
+  building(g,{x:1410,w:96,floors:3,top:"mansard",win:"pair",arch:true,home:true,door:"right",blind:true});
+  // design: a small studio named after the hero line, sticky notes and a wireframe on the screen
+  building(g,{x:1506,w:94,floors:2,top:"cornice",flushL:true,win:"sash",roof:"chimney",texture:"brick",name:"SMALL STUFF STUDIO",num:"1512",
+    inWin:(g,x,y,w,h)=>{for(let r=0;r<3;r++)for(let c=0;c<3;c++){const bx=x+3+c*4.4,by=y+2.5+r*4.4;fill(g,bx,by,3.4,3.4,(r+c)%4===1?"blue":"paper");rc(g,bx,by,3.4,3.4,"f")}
+      const mx=x+21,my=y+3;box(g,mx,my,18,12,"m");ln(g,mx+2,my+2.6,mx+16,my+2.6,"xf");rc(g,mx+2,my+4.4,6,5.6,"xf");ln(g,mx+9.6,my+5,mx+16,my+5,"xf");ln(g,mx+9.6,my+7,mx+14,my+7,"xf");fill(g,mx+9.6,my+8.6,4,1.6,"blue");
+      ln(g,mx+9,my+12,mx+9,y+h-1,"f");ln(g,mx+6,y+h-1,mx+12,y+h-1,"f");
+      ln(g,x+2,y+h-.5,x+w-2,y+h-.5,"f");
+      pl(g,[[x+47,y+h-.5],[x+47,y+h-1.6],[x+50,y+h-8],[x+54,y+h-10]],"m");pl(g,[[x+52.4,y+h-11.6],[x+56.6,y+h-9.4],[x+55.2,y+h-7.6]],"m",true)}});
+});
+
+/* ---- near: poles and wires in the gaps, trees in front of homes, sidewalk joints ---- */
+twice("near",3,g=>{
+  for(let x=14;x<W;x+=28)ln(g,x,180,x-1.5,191,"xf");
+  ln(g,0,96,W/2,97,"f");ln(g,W/2,97,W,96,"f");
+  const poles=[920,1206];
+  poles.forEach((x,i)=>{ln(g,x,188,x,62,"h");ln(g,x-7,68,x+7,68,"m");
+    el("path",{d:`M${x} 76 q14 -4 26 -2`,class:"m"},g);const lamp=`M${x+22} 73 q6 -1 9 3 l-9 0 z`;el("path",{d:lamp,class:"paper"},g);el("path",{d:lamp,class:"m"},g);
+    const nx=i<poles.length-1?poles[i+1]:poles[0]+W;el("path",{d:`M${x+7} 68 Q${(x+nx)/2} 82 ${nx-7} 68`,class:"xf"},g);
+    if(i===poles.length-1)el("path",{d:`M${x+7-W} 68 Q${(x-W+nx-W)/2} 82 ${nx-W-7} 68`,class:"xf"},g)});
+  [[40,26,"maple"],[1124,24,"sapling"]].forEach(([x,s,t])=>tree(g,x,188,s,t));
+  // a fire hydrant at the curb
+  (function(hx){const hb=188,body=`M${hx-2.6} ${hb-1} L${hx-2.6} ${hb-8} Q${hx-2.6} ${hb-11.5} ${hx} ${hb-11.8} Q${hx+2.6} ${hb-11.5} ${hx+2.6} ${hb-8} L${hx+2.6} ${hb-1} Z`;
+    el("path",{d:body,class:"paper"},g);el("path",{d:body,class:"m"},g);box(g,hx-3.6,hb-1.6,7.2,1.6,"m");ln(g,hx-3,hb-8.4,hx+3,hb-8.4,"f");
+    box(g,hx-4.6,hb-6.6,2,2.4,"f");box(g,hx+2.6,hb-6.6,2,2.4,"f");box(g,hx-.6,hb-13.4,1.2,1.6,"f")})(930);
+});
+
+/* start with the garage and CN Tower in view, whatever the screen width */
+const band=document.getElementById("band"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function align(){const s=band.clientHeight/(H+HEAD),vis=band.clientWidth/s,off=((GARAGE_R-vis*.88)%W+W)%W; // garage and tower start at the right edge, so they stay in frame the longest as the street drifts left
+  document.querySelectorAll("#band .layer").forEach(l=>{const d=parseFloat(getComputedStyle(l).animationDuration)||1;l.style.animationDelay=`-${(off/W*d).toFixed(2)}s`;if(reduce)l.style.transform=`translateX(-${(off*s).toFixed(1)}px)`})}
+align();
+
+/* move the pointer toward either edge to speed the street up (or back it up); the walker breaks into a run */
+if(!reduce){
+  const layers=[...band.querySelectorAll(".layer")].flatMap(l=>l.getAnimations());
+  layers.forEach(a=>{const d=a.effect.getTiming().duration;a.currentTime=(a.currentTime||0)+d*200}); // headroom so running backwards never hits the start
+  const runner=band.querySelector(".runner");
+  let target=1,rate=1;
+  // walk -> run up, drop the board, hop on -> skate; and back off again when the street slows
+  let mode="walk",timer=0;
+  function setMode(fast){
+    if(fast&&mode==="walk"){mode="mounting";band.classList.add("mounting");clearTimeout(timer);
+      timer=setTimeout(()=>{band.classList.remove("mounting");if(Math.abs(rate)>2.4){mode="skate";band.classList.add("fast")}else{mode="dismount";band.classList.add("dismount");timer=setTimeout(()=>{band.classList.remove("dismount");mode="walk"},700)}},950)}
+    else if(!fast&&mode==="skate"){mode="dismount";band.classList.remove("fast");band.classList.add("dismount");clearTimeout(timer);
+      timer=setTimeout(()=>{band.classList.remove("dismount");mode="walk"},700)}}
+  band.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=band.getBoundingClientRect(),t=(e.clientX-r.left)/r.width,z=.2;
+    target=t>1-z?1+((t-(1-z))/z)*7:t<z?-(1+((z-t)/z)*7):1});
+  band.addEventListener("pointerleave",()=>{target=1});
+  let applied=1;
+  (function tick(){rate+=(target-rate)*.06;if(Math.abs(target-rate)<.01)rate=target;
+    if(rate!==applied){layers.forEach(a=>a.playbackRate=rate);applied=rate}
+    setMode(mode==="walk"||mode==="dismount"?Math.abs(rate)>2.6:Math.abs(rate)>2.0); // hysteresis so it can't flicker between walking and skatingband.classList.toggle("back",rate<0);
+    requestAnimationFrame(tick)})();
+}
+})();
+</script>
+
+<script>
+/* TD Together card timeline (~10s loop): icon pops, combined balance, then the joint goal fills past 100% and holds. */
+(()=>{const el=document.querySelector('.tdt');if(!el)return;
+const st=el.querySelector('.stage');
+const fit=()=>{const k=Math.min(el.clientWidth/524,el.clientHeight/365);st.style.transform='translate('+((el.clientWidth-524*k)/2)+'px,'+((el.clientHeight-365*k)/2)+'px) scale('+k+')'};fit();new ResizeObserver(fit).observe(el);
+const q=c=>el.querySelector(c),bar=q('.bar'),over=q('.over'),amt=q('.amt'),pv=q('.pv'),pill=q('.pill'),ll=q('.ll'),lv=q('.lv');
+const START=12000.45,GOAL=20000,END=22000,fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const set=v=>{const p=v/GOAL*100;bar.setAttribute('stroke-dasharray',Math.min(p,100)+' 200');over.setAttribute('stroke-dasharray',Math.max(0,p-100)+' 200');over.style.opacity=p>100.3?1:0;
+  amt.textContent=fmt(v);pv.textContent=Math.round(p);
+  if(v<GOAL){ll.textContent='Left to save';lv.textContent=fmt(GOAL-v)}else{ll.textContent='Over your goal';lv.textContent='+'+fmt(v-GOAL)}
+  const d=v>=GOAL;if(d!==el.classList.contains('done')){el.classList.toggle('done',d);pill.textContent=d?'GOAL REACHED':'JOINT HISA'}};
+const ease=t=>t*t*t*(t*(6*t-15)+10);
+const cls=(c,on)=>el.classList.toggle(c,on);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('s1','s2','s3');set(END);return}
+set(START);let t0=null,last=-1;const T=10000;
+const tick=now=>{if(t0===null)t0=now;const t=(now-t0)%T;
+  if(t<last){el.classList.add('rs');el.classList.remove('s1','s2','s3','out','done');set(START);void el.offsetWidth;el.classList.remove('rs')}last=t;
+  cls('s1',t>=60);cls('s2',t>=2500);cls('s3',t>=3900);cls('out',t>=9200);
+  if(t>=5000&&t<7000)set(START+(END-START)*ease((t-5000)/2000));
+  else if(t>=7000)set(END);
+  requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* Play Along card timeline (~11.6s loop): window in, one pill, pulls apart into the song bar, glides to the loop,
+   the section plays, double tap jumps back, fades. */
+(()=>{const el=document.querySelector('.amp');if(!el)return;
+const st=el.querySelector('.stage');
+const fit=()=>{const k=Math.min(el.clientWidth/524,el.clientHeight/365);st.style.transform='translate('+((el.clientWidth-524*k)/2)+'px,'+((el.clientHeight-365*k)/2)+'px) scale('+k+')'};fit();new ResizeObserver(fit).observe(el);
+const q=c=>el.querySelector(c),fill=q('.fill'),t0=q('.t0'),t1=q('.t1'),ul=q('.lyr ul'),li=[...el.querySelectorAll('.lyr li')];
+const LA=47,LB=82,DUR=258,mm=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+let shown=-1,line=-1;
+const pos=v=>{fill.style.transform='scaleX('+((v-LA)/(LB-LA))+')';const sec=Math.floor(v);if(sec!==shown){shown=sec;t0.textContent=mm(v);t1.textContent='\u2212'+mm(DUR-v)}
+  const n=Math.min(4,1+Math.floor((v-LA)/8));if(n!==line){line=n;ul.style.transform='translateY('+((1-n)*36)+'px)';li.forEach((e,i)=>e.classList.toggle('on',i===n))}};
+const cls=(c,on)=>el.classList.toggle(c,on);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('s1','s2','s3');pos(62);return}
+pos(LA);let s0=null,last=-1;const T=11600;
+const tick=now=>{if(s0===null)s0=now;const t=(now-s0)%T;
+  if(t<last){el.classList.add('rs');el.classList.remove('s1','s2','s3','out','tp1','tp2','tap-on','hit');fill.classList.remove('rw');pos(LA);void el.offsetWidth;el.classList.remove('rs')}last=t;
+  cls('s1',t>=80);cls('s2',t>=1700);cls('s3',t>=3750);cls('out',t>=10800);
+  cls('tap-on',t>=7250&&t<8500);cls('tp1',t>=7500);cls('tp2',t>=7720);cls('hit',t>=7800&&t<8600);
+  if(t>=4900&&t<7800){fill.classList.remove('rw');pos(LA+24*(t-4900)/2900)}
+  else if(t>=7800&&t<8700){if(!fill.classList.contains('rw')){fill.classList.add('rw');pos(LA)}}
+  else if(t>=8700&&t<10800){fill.classList.remove('rw');pos(LA+((t-8700)/2900)*24)}
+  requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* Work / About / Resume views on one page */
+(()=>{const set=()=>{const h=location.hash,v=h==='#resume'?'resume':h==='#about'?'about':'work';
+  document.body.classList.toggle('r',v==='resume');document.body.classList.toggle('a',v==='about');
+  document.querySelectorAll('.nav a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='work')window.dispatchEvent(new Event('resize'))};
+  addEventListener('hashchange',()=>{set();scrollTo(0,0)});set();
+  /* resume PDF: saved through the viewer's download prompt when hosted on claude.ai, a plain link elsewhere */
+  const src=document.getElementById('rsm-pdf');let dls=null;
+  Promise.resolve(window.claude?.use?.('downloads')).then(d=>{dls=d||null}).catch(()=>{});
+  document.querySelectorAll('.js-dl').forEach(a=>a.addEventListener('click',e=>{
+    if(!dls){if(a!==src){e.preventDefault();src.click()}return}
+    e.preventDefault();fetch(src.getAttribute('href')).then(r=>r.blob()).then(bl=>dls.save({filename:'Evan-Gombocz-Resume.pdf',data:new Blob([bl],{type:'application/pdf'})})).catch(()=>{location.href=src.getAttribute('href')})}))})();
+</script>
+<script>
+/* footer: Email copies the address and says so for a moment; falls back to mailto */
+const tip=document.createElement('div');tip.className='ctip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+document.querySelectorAll('.js-copy').forEach(a=>{a.removeAttribute('title');
+  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;tip.textContent='Copy email';tip.classList.add('on')});
+  a.addEventListener('pointermove',e=>{tip.style.transform=`translate(${e.clientX+16}px,${e.clientY+14}px)`});
+  a.addEventListener('pointerleave',()=>tip.classList.remove('on'));});
+document.querySelectorAll('.js-copy').forEach(a=>a.addEventListener('click',e=>{const em=a.dataset.email,done=()=>{tip.textContent='Copied!';a.textContent='Copied';a.classList.add('copied');clearTimeout(a._t);a._t=setTimeout(()=>{a.textContent='Email';a.classList.remove('copied');tip.textContent='Copy email'},1600)};
+  const legacy=()=>{const t=document.createElement('textarea');t.value=em;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok};
+  e.preventDefault();(navigator.clipboard?navigator.clipboard.writeText(em):Promise.reject()).then(done,()=>{if(legacy())done();else location.href='mailto:'+em})}));
+</script>
+
+</body></html>
