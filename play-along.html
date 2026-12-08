@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,100,0&display=swap">
 <style>
 :root{
-  --bg:#f8f8f6; --fg:#18191b; --ink:#2b2d31; --muted:#6c6f74; --faint:#6f7277; --line:#e3e3df; --card:#efefeb;
+  --bg:#f8f8f6; --fg:#18191b; --ink:#2b2d31; --muted:#6c6f74; --faint:#686b70; --line:#e3e3df; --card:#efefeb;
   --accent:#2d4fd6; --td:#cc1c36; --td-soft:#fdeef0; --todo:#fff3bf; --todo-ink:#7a5b00;
   --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -27,7 +27,7 @@ img{display:block;max-width:100%}
 .page{display:grid;grid-template-columns:244px minmax(0,1fr);padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .side{position:sticky;top:0;height:100vh;align-self:start;padding-block:22px;display:flex;flex-direction:column}
 .name{font-size:14px;font-weight:500;text-decoration:none;color:#45484d;display:flex;flex-direction:column;gap:4px}
-.name span{font-size:13px;font-weight:400;color:#6f7277}
+.name span{font-size:13px;font-weight:400;color:#686b70}
 .name{transition:color .2s}.name:hover{color:var(--fg)}
 .nav{display:flex;flex-direction:column;gap:13px;margin-top:86px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
 .nav a{text-decoration:none;color:var(--faint);transition:color .2s}
@@ -306,7 +306,7 @@ p{margin:14px 0 0;max-width:62ch;color:#3a3d42}
         <li><span class="dot">1</span><b>Survey</b><span>11 people on how they practise today</span></li>
         <li><span class="dot">2</span><b>Sketch</b><span>Low-fi layout of the practice mode</span></li>
         <li><span class="dot">3</span><b>Prototype</b><span>Hi-fi screens, then a live coded prototype</span></li>
-        <li><span class="dot">4</span><b>Test</b><span>Think-aloud sessions on the prototype <span class="todo">(N)</span></span></li>
+        <li><span class="dot">4</span><b>Test</b><span>Think-aloud sessions with 2 participants</span></li>
       </ol>
       <div class="valid rv"><b>11</b><span>people surveyed. A standout reaction: with this built into Apple Music, they could delete one of their many music apps and stop scrubbing through YouTube to practise.</span></div>
 
@@ -367,12 +367,12 @@ p{margin:14px 0 0;max-width:62ch;color:#3a3d42}
     <!-- TESTING -->
     <section id="testing" class="col">
       <p class="label rv">Testing</p>
-      <h2 class="rv">What changed after people practised with it.</h2>
-      <p class="rv"><span class="todo">How many sessions, and what you asked people to do.</span></p>
+      <h2 class="rv">Three changes came from watching people practise.</h2>
+      <p class="rv">Two participants practised a section of a song on the live prototype while thinking aloud, and I ran the same tasks myself. Three changes came out of those sessions.</p>
       <ul class="pts rv">
-        <li><b><span class="todo">Finding 1.</span></b> <span class="todo">What people struggled with, and what you changed.</span></li>
-        <li><b><span class="todo">Finding 2.</span></b> <span class="todo">What people struggled with, and what you changed.</span></li>
-        <li><b><span class="todo">Finding 3.</span></b> <span class="todo">What worked well and stayed.</span></li>
+        <li><b>Reworked the button layout.</b> The playback controls and sliders were rearranged after watching people use them.</li>
+        <li><b>Added double-tap to restart.</b> Tapping any open space jumps back to the start of the loop.</li>
+        <li><b>Added a sideways layout.</b> Turning the phone gives bigger lyrics and a bigger target to tap.</li>
       </ul>
     </section>
 
